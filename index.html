@@ -330,11 +330,11 @@ h2{font-size:clamp(32px,4.6vw,52px);margin:12px 0}
 .house-card .button{padding:11px 16px;font-size:13.5px;width:100%;justify-content:center;border-color:var(--card-primary);color:var(--card-accent)}
 
 /* ---------- выдвижные панели ---------- */
-#house-dossier,#workshop{position:fixed;inset:0;z-index:85}
+#house-dossier,#workshop,#profile-drawer{position:fixed;inset:0;z-index:85}
 .drawer-scrim{position:absolute;inset:0;background:rgba(5,7,18,.75);opacity:0;transition:opacity .3s}
 .drawer-body{position:absolute;top:0;right:0;bottom:0;width:min(520px,100%);background:linear-gradient(160deg,#141b44,#0a0e28 70%);border-left:1px solid var(--line);transform:translateX(102%);transition:transform .34s cubic-bezier(.2,.8,.2,1);overflow-y:auto;overscroll-behavior:contain;padding:30px 30px calc(40px + env(safe-area-inset-bottom))}
-#house-dossier.open .drawer-scrim,#workshop.open .drawer-scrim{opacity:1}
-#house-dossier.open .drawer-body,#workshop.open .drawer-body{transform:none}
+#house-dossier.open .drawer-scrim,#workshop.open .drawer-scrim,#profile-drawer.open .drawer-scrim{opacity:1}
+#house-dossier.open .drawer-body,#workshop.open .drawer-body,#profile-drawer.open .drawer-body{transform:none}
 .drawer-close{position:sticky;top:0;float:right;width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;color:var(--ink-dim);background:rgba(10,14,36,.92);z-index:2}
 .dossier-crest{text-align:center;margin:4px 0 12px}
 .dossier-crest img,.dossier-crest .asset-plate{width:160px;max-width:66%;margin:0 auto}
@@ -437,6 +437,49 @@ h2{font-size:clamp(32px,4.6vw,52px);margin:12px 0}
 .editor-footer{position:sticky;bottom:0;margin-top:auto;padding:11px 0 calc(13px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(8,11,30,0),rgba(8,11,30,.96) 30%);display:flex;gap:7px}
 .editor-footer .button{flex:1;justify-content:center;padding:11px 9px;font-size:13.5px}
 
+
+/* ---------- личное дело ученика ---------- */
+.profile-count{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:rgba(232,179,75,.2);border:1px solid rgba(232,179,75,.45);color:var(--gold-light);font-family:var(--font-mono);font-size:11px;line-height:1}
+.profile-name-wrap{margin:10px 0 14px}
+.profile-name-label{display:block;font-family:var(--font-display);font-weight:600;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.profile-name-input{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:rgba(7,10,26,.65);color:var(--ink);font-family:var(--font-body);font-size:16px;transition:border-color .2s,box-shadow .2s}
+.profile-name-input::placeholder{color:var(--ink-faint);font-style:italic}
+.profile-name-input:focus{outline:none;border-color:var(--gold-light);box-shadow:0 0 0 2px rgba(232,179,75,.18)}
+.profile-summary{border:1px solid var(--line);border-radius:14px;background:rgba(13,18,48,.55);padding:14px 16px;margin-bottom:14px}
+.profile-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.profile-stat{padding:10px 12px;border:1px solid rgba(232,179,75,.14);border-radius:10px;background:rgba(7,10,26,.5)}
+.profile-stat span{display:block;font-family:var(--font-display);font-weight:600;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint)}
+.profile-stat b{font-family:var(--font-display);font-weight:700;font-size:21px;color:var(--gold-light)}
+.profile-avg-title{font-family:var(--font-display);font-weight:600;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:8px}
+.profile-avg-row{display:grid;grid-template-columns:108px 1fr 38px;align-items:center;gap:9px;margin-bottom:6px;font-size:13.5px;color:var(--ink-dim)}
+.profile-avg-row:last-child{margin-bottom:0}
+.profile-avg-track{height:7px;border-radius:4px;background:rgba(241,230,207,.1);overflow:hidden}
+.profile-avg-fill{height:100%;border-radius:4px}
+.profile-avg-pct{font-family:var(--font-mono);font-size:12px;text-align:right;color:var(--ink)}
+.profile-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.profile-tools .button{flex:1 1 auto;justify-content:center;padding:9px 12px;font-size:13px}
+.profile-empty{text-align:center;padding:28px 18px;border:1px dashed var(--line);border-radius:14px;background:rgba(13,18,48,.35);margin-top:12px}
+.profile-empty p{color:var(--ink-dim);font-size:15px;margin-bottom:16px}
+.history-card{position:relative;border:1px solid var(--line);border-left:3px solid var(--hc-primary);border-radius:13px;background:linear-gradient(165deg,rgba(22,29,71,.55),rgba(9,13,34,.85));padding:13px 14px;margin-bottom:11px;transition:border-color .2s}
+.history-top{display:flex;gap:12px;align-items:center}
+.history-crest{width:46px;height:56px;flex:none;display:grid;place-items:center}
+.history-crest img{width:46px;height:56px;object-fit:contain;display:block}
+.history-crest .asset-plate{width:44px}
+.history-meta{flex:1;min-width:0}
+.history-house{font-family:var(--font-display);font-weight:700;font-size:20px;line-height:1.15;color:var(--hc-accent)}
+.history-date{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-faint);margin-top:2px}
+.history-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.history-badge{font-size:11.5px;color:var(--ink-dim);padding:2px 8px;border-radius:999px;border:1px solid rgba(232,179,75,.2);background:rgba(7,10,26,.45)}
+.history-badge.tie{border-color:rgba(232,179,75,.48);color:var(--gold-light)}
+.history-strip{display:flex;height:6px;border-radius:4px;overflow:hidden;background:rgba(241,230,207,.08);margin:10px 0 6px;gap:1px}
+.history-strip span{display:block;height:100%}
+.history-breakdown{font-size:12.5px;color:var(--ink-dim);line-height:1.45}
+.history-breakdown b{color:var(--ink);font-weight:600}
+.history-runner{font-size:12px;color:var(--ink-faint);font-style:italic;margin-top:4px}
+.history-actions{display:flex;gap:7px;margin-top:10px}
+.history-actions .button{padding:7px 12px;font-size:12.5px}
+.history-actions .mini-button{margin-left:auto}
+
 /* ---------- подвал и уведомления ---------- */
 .site-footer{border-top:1px solid var(--line);padding:40px 0 calc(46px + env(safe-area-inset-bottom));background:rgba(7,10,26,.7);position:relative;z-index:10}
 .site-footer .container{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
@@ -502,7 +545,7 @@ h2{font-size:clamp(32px,4.6vw,52px);margin:12px 0}
   .brand span{display:none}
   .site-nav .container{gap:7px;padding:0 12px}
   .nav-button{padding:8px 9px}
-  .nav-button .status-dot{display:none}
+  .nav-button .status-dot,.profile-count{display:none}
   #nav-cta{padding:8px 11px;font-size:12.5px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -548,6 +591,7 @@ h2{font-size:clamp(32px,4.6vw,52px);margin:12px 0}
 <symbol id="icon-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8Z"/></symbol>
 <symbol id="icon-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
 <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="icon-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
 </svg>
 
 <canvas id="starfield" aria-hidden="true"></canvas>
@@ -567,6 +611,7 @@ h2{font-size:clamp(32px,4.6vw,52px);margin:12px 0}
     </nav>
     <button id="burger-button" class="nav-button" aria-expanded="false" aria-controls="burger-menu" title="Меню"><svg class="icon"><use href="#icon-menu"/></svg></button>
     <button id="workshop-button" class="nav-button workshop" hidden title="Мастерская"><svg class="icon"><use href="#icon-edit"/></svg><span class="button-text">мастерская</span></button>
+    <button id="profile-button" class="nav-button" title="Личное дело ученика"><svg class="icon"><use href="#icon-user"/></svg><span class="button-text">профиль</span><span class="profile-count" id="profile-count" hidden>0</span></button>
     <button id="music-button" class="nav-button" title="Музыка"><svg class="icon"><use href="#icon-music"/></svg><span class="button-text">музыка</span></button>
     <button id="sound-button" class="nav-button" aria-pressed="true" title="Звук"><svg class="icon"><use id="sound-icon" href="#icon-sound-on"/></svg><span class="button-text" id="sound-label">звук вкл</span><span class="status-dot"></span></button>
     <button id="nav-cta" class="button button-gold">Пройти тест</button>
@@ -577,6 +622,7 @@ h2{font-size:clamp(32px,4.6vw,52px);margin:12px 0}
   <a href="#sorting">Распределение</a>
   <a href="#houses">Факультеты</a>
   <a href="#song">Песня шляпы</a>
+  <a href="#profile" id="burger-profile">Личное дело</a>
 </nav>
 
 <!-- ===== панель музыки ===== -->
@@ -683,7 +729,7 @@ h2{font-size:clamp(32px,4.6vw,52px);margin:12px 0}
 <!-- ===== результат ===== -->
 <section id="result-section" hidden>
   <div class="container">
-    <p class="eyebrow">Шляпа объявляет на весь Большой зал</p>
+    <p class="eyebrow" id="result-eyebrow">Шляпа объявляет на весь Большой зал</p>
     <div class="result-grid">
       <div class="result-crest">
         <div id="result-crest"></div>
@@ -702,6 +748,7 @@ h2{font-size:clamp(32px,4.6vw,52px);margin:12px 0}
         <div class="result-actions">
           <button id="download-card" class="button button-house"><svg class="icon"><use href="#icon-download"/></svg>Скачать карточку</button>
           <button id="copy-result" class="button button-outline"><svg class="icon"><use href="#icon-copy"/></svg>Скопировать</button>
+          <button id="result-profile" class="button button-outline"><svg class="icon"><use href="#icon-user"/></svg>Личное дело</button>
           <button id="result-restart" class="button button-outline"><svg class="icon"><use href="#icon-redo"/></svg>Заново</button>
         </div>
       </div>
@@ -779,6 +826,29 @@ h2{font-size:clamp(32px,4.6vw,52px);margin:12px 0}
     <p class="small-hint">Имена файлов маленькими буквами, латиницей. Регистр важен: Harry.PNG не найдётся. Класть всё не обязательно — где файла нет, там будет плашка с инициалами.</p>
     <input id="slot-file-input" type="file" accept="image/*" hidden>
     <input id="workshop-audio-input" type="file" accept="audio/*" hidden>
+  </aside>
+</div>
+
+<!-- ===== личное дело ученика ===== -->
+<div id="profile-drawer" hidden>
+  <div class="drawer-scrim" id="profile-scrim"></div>
+  <aside class="drawer-body" role="dialog" aria-modal="true" aria-label="Личное дело ученика">
+    <button class="drawer-close" id="profile-close" aria-label="Закрыть"><svg class="icon"><use href="#icon-close"/></svg></button>
+    <div class="panel-title" style="font-size:22px"><svg class="icon"><use href="#icon-user"/></svg>Личное дело ученика</div>
+    <p class="small-hint" style="margin:0 0 10px">История всех распределений хранится в этом браузере. Имя по желанию попадёт на скачиваемую карточку.</p>
+    <div class="profile-name-wrap">
+      <label class="profile-name-label" for="profile-name-input">Имя ученика</label>
+      <input id="profile-name-input" class="profile-name-input" type="text" maxlength="36" autocomplete="name" placeholder="Например, Гарри или твоё имя">
+    </div>
+    <div id="profile-summary" hidden></div>
+    <div class="profile-tools">
+      <button id="profile-export" class="button button-outline small"><svg class="icon"><use href="#icon-download"/></svg>Экспорт</button>
+      <button id="profile-import" class="button button-outline small"><svg class="icon"><use href="#icon-upload"/></svg>Импорт</button>
+      <button id="profile-clear" class="button button-outline small" disabled><svg class="icon"><use href="#icon-trash"/></svg>Очистить</button>
+    </div>
+    <input id="profile-import-input" type="file" accept="application/json,.json" hidden>
+    <div class="sub-heading">История распределений</div>
+    <div id="profile-history"></div>
   </aside>
 </div>
 
@@ -904,7 +974,7 @@ const isNarrowScreen = () => innerWidth <= 760;
 
 function updateScrollLock() {
   const anyOpen = !select("#image-editor").hidden || !select("#house-dossier").hidden
-    || !select("#workshop").hidden || !select("#ceremony").hidden;
+    || !select("#workshop").hidden || !select("#profile-drawer").hidden || !select("#ceremony").hidden;
   document.body.classList.toggle("scroll-locked", anyOpen);
 }
 
@@ -1566,6 +1636,7 @@ async function loadSharedAssets() {
     }
   }
 
+  studentProfile.init();
   refreshAssetPlaceholders();
   updateMusicAvailability();
   if (sharedAssets.has("music:theme") && !musicPlayer.playing && musicPlayer.startedByUser) {
@@ -2200,6 +2271,7 @@ addEventListener("keydown", (event) => {
     if (!select("#music-panel").hidden) { select("#music-panel").hidden = true; return; }
     if (!select("#burger-menu").hidden) { select("#burger-menu").hidden = true; return; }
     if (!select("#workshop").hidden) { closeWorkshop(); return; }
+    if (!select("#profile-drawer").hidden) { closeProfile(); return; }
     if (!select("#house-dossier").hidden) { closeDossier(); return; }
   }
   if (!select("#image-editor").hidden) {
@@ -2214,7 +2286,7 @@ addEventListener("keydown", (event) => {
     return;
   }
   if (!select("#character-card").hidden || !select("#house-dossier").hidden ||
-      !select("#workshop").hidden || !select("#ceremony").hidden) return;
+      !select("#workshop").hidden || !select("#profile-drawer").hidden || !select("#ceremony").hidden) return;
   if (quizState.phase !== "quiz" || quizState.busy) return;
   const question = currentQuestion();
   if (!question) return;
@@ -2302,11 +2374,16 @@ function confidenceLabel(margin) {
   if (margin >= 6) return "Шляпа взвешивала варианты";
   return "На грани двух домов";
 }
-function showResult() {
+function showResult(options) {
+  const opts = options || {};
   const result = quizState.result;
   const house = HOUSES[result.house];
   quizState.phase = "result";
   updateNavCtaLabel();
+  if (opts.record !== false && !result._recorded) {
+    result._recorded = true;
+    studentProfile.record(result, quizState.hadTiebreak);
+  }
   const rootStyle = document.documentElement.style;
   rootStyle.setProperty("--house-primary", house.primary);
   rootStyle.setProperty("--house-secondary", house.accent);
@@ -2315,7 +2392,13 @@ function showResult() {
   rootStyle.setProperty("--btn-to", house.buttonTo);
   rootStyle.setProperty("--btn-ink", house.buttonInk);
 
-  select("#result-crest").innerHTML = crestMarkup(result.house, 300);
+  select("#result-eyebrow").textContent = opts.archiveDate
+    ? "Личное дело · " + formatProfileDate(opts.archiveDate)
+    : "Шляпа объявляет на весь Большой зал";
+  const resultCrestEl = select("#result-crest");
+  resultCrestEl.dataset.crest = result.house;
+  resultCrestEl.dataset.size = "300";
+  resultCrestEl.innerHTML = crestMarkup(result.house, 300);
   select("#result-tags").innerHTML =
     `<span class="result-tag"><svg class="icon"><use href="#icon-star"/></svg>${house.animal}</span>` +
     `<span class="result-tag"><svg class="icon"><use href="#icon-spark"/></svg>${house.element}</span>`;
@@ -2413,8 +2496,10 @@ select("#download-card").onclick = async () => {
   if (!quizState.result) return;
   const result = quizState.result;
   const house = HOUSES[result.house];
+  const studentName = (studentProfile.data.name || "").trim();
   try { if (document.fonts) await document.fonts.ready; } catch (error) {}
-  try {
+
+  const renderCard = (useExternalCrest) => {
     const width = 1080, height = 1350;
     const canvas = document.createElement("canvas");
     canvas.width = width; canvas.height = height;
@@ -2437,11 +2522,19 @@ select("#download-card").onclick = async () => {
     context.textAlign = "center";
     context.fillStyle = "rgba(241,230,207,.72)";
     context.font = '600 27px "Cormorant SC"';
-    context.fillText("РАСПРЕДЕЛЯЮЩАЯ ШЛЯПА · ХОГВАРТС", width / 2, 100);
+    context.fillText("РАСПРЕДЕЛЯЮЩАЯ ШЛЯПА · ХОГВАРТС", width / 2, studentName ? 88 : 100);
 
-    // герб: либо загруженный файл, либо плашка с инициалом
-    const boxWidth = 561, boxHeight = 694, boxX = width / 2 - boxWidth / 2, boxY = 128;
-    const crestImage = crestImageCache[result.house];
+    if (studentName) {
+      context.fillStyle = "#f6d488";
+      context.font = '600 32px "Cormorant SC"';
+      context.fillText(studentName.toUpperCase(), width / 2, 132);
+    }
+
+    const boxWidth = 561;
+    const boxHeight = studentName ? 662 : 694;
+    const boxX = width / 2 - boxWidth / 2;
+    const boxY = studentName ? 156 : 128;
+    const crestImage = useExternalCrest ? crestImageCache[result.house] : null;
     if (crestImage) {
       const ratio = crestImage.naturalWidth / crestImage.naturalHeight;
       let drawWidth = boxHeight * ratio, drawHeight = boxHeight;
@@ -2486,19 +2579,33 @@ select("#download-card").onclick = async () => {
       context.fillRect(190, barY + 10, 7 * percent, 10);
       barY += 48;
     });
-    context.textAlign = "center";
-    context.font = "23px Spectral"; context.fillStyle = "rgba(241,230,207,.5)";
-    context.fillText(confidenceLabel(result.margin) + " · " + house.animal, width / 2, 1284);
+    return canvas;
+  };
 
-    canvas.toBlob((blob) => {
-      if (!blob) { showToast("Браузер не отдал картинку", "#icon-close"); return; }
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(blob);
-      link.download = "hogwarts-" + result.house + ".png";
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(link.href), 4000);
-      showToast("Карточка сохранена", "#icon-download");
-    }, "image/png");
+  const exportBlob = (canvas) => new Promise((resolve, reject) => {
+    try {
+      canvas.toBlob((blob) => resolve(blob), "image/png");
+    } catch (error) { reject(error); }
+  });
+
+  try {
+    let blob = null;
+    let fallbackUsed = false;
+    try {
+      blob = await exportBlob(renderCard(true));
+    } catch (securityError) {
+      fallbackUsed = true;
+      blob = await exportBlob(renderCard(false));
+    }
+    if (!blob) { showToast("Браузер не отдал картинку", "#icon-close"); return; }
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "hogwarts-" + result.house + ".png";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 4000);
+    showToast(fallbackUsed
+      ? "Сохранено без внешнего герба (открой через сервер или GitHub Pages)"
+      : "Карточка сохранена", "#icon-download");
   } catch (error) { showToast("Не удалось собрать карточку", "#icon-close"); }
 };
 
@@ -3414,7 +3521,7 @@ function buildPublishableHtml() {
     "#music-slot", "#dossier-content", "#result-bars", "#result-facts", "#result-traits",
     "#result-tags", "#result-crest", "#character-traits", "#character-facts", "#character-bio",
     "#character-portrait", "#answer-list", "#folder-tree", "#intro-hat", "#finished-hat",
-    "#ceremony-hat", "#song-hat", "#hat-drop-hat"
+    "#ceremony-hat", "#song-hat", "#hat-drop-hat", "#profile-summary", "#profile-history"
   ];
   filledContainers.forEach((selector) => {
     const element = clone.querySelector(selector);
@@ -3438,7 +3545,7 @@ function buildPublishableHtml() {
     canvas.className = "";
   });
 
-  ["#workshop", "#image-editor", "#character-card", "#house-dossier", "#ceremony", "#hat-drop",
+  ["#workshop", "#profile-drawer", "#image-editor", "#character-card", "#house-dossier", "#ceremony", "#hat-drop",
    "#result-section", "#music-panel", "#burger-menu", "#question-body", "#quiz-finished"]
     .forEach((selector) => {
       const element = clone.querySelector(selector);
@@ -3456,7 +3563,7 @@ function buildPublishableHtml() {
    ["#personal-track-name", "Свой трек не загружен"], ["#sound-label", "звук вкл"],
    ["#finished-title", "Шляпа всё решила"], ["#toast-text", ""], ["#editor-title", "Редактор"],
    ["#count-crests", "0"], ["#count-portraits", "0"], ["#count-music", "нет"], ["#storage-size", "0 КБ"],
-   ["#music-status", "Ищем трек сайта…"]
+   ["#music-status", "Ищем трек сайта…"], ["#result-eyebrow", "Шляпа объявляет на весь Большой зал"], ["#profile-count", "0"]
   ].forEach(([selector, text]) => {
     const element = clone.querySelector(selector);
     if (element) element.textContent = text;
@@ -3490,6 +3597,14 @@ function buildPublishableHtml() {
   clone.querySelectorAll('input[name="music-source"]').forEach((radio) => radio.removeAttribute("checked"));
   const burgerButton = clone.querySelector("#burger-button");
   if (burgerButton) burgerButton.setAttribute("aria-expanded", "false");
+  const profileCount = clone.querySelector("#profile-count");
+  if (profileCount) profileCount.setAttribute("hidden", "");
+  const profileSummary = clone.querySelector("#profile-summary");
+  if (profileSummary) profileSummary.setAttribute("hidden", "");
+  const profileNameInput = clone.querySelector("#profile-name-input");
+  if (profileNameInput) { profileNameInput.removeAttribute("value"); profileNameInput.value = ""; }
+  const profileClear = clone.querySelector("#profile-clear");
+  if (profileClear) profileClear.setAttribute("disabled", "");
 
   return "<!DOCTYPE html>\n" + clone.outerHTML;
 }
@@ -3551,6 +3666,296 @@ select("#export-bundle").onclick = async () => {
     showToast(`Архив собран: ${files.length} файлов, ${formatBytes(blob.size)}`, "#icon-box");
   } catch (error) { showToast("Не удалось собрать архив", "#icon-close"); }
 };
+
+/* ==========================================================================
+   15Б. ЛИЧНОЕ ДЕЛО УЧЕНИКА (ПРОФИЛЬ И ИСТОРИЯ В LOCALSTORAGE)
+   ========================================================================== */
+const PROFILE_STORAGE_KEY = "hogwarts-student-profile-v1";
+const PROFILE_HISTORY_LIMIT = 100;
+
+function formatProfileDate(isoString) {
+  const date = new Date(isoString);
+  if (Number.isNaN(date.getTime())) return "неизвестная дата";
+  return date.toLocaleString("ru-RU", {
+    day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit"
+  });
+}
+
+function escapeHtml(text) {
+  return String(text).replace(/[&<>"']/g, (ch) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+}
+
+const studentProfile = {
+  data: { name: "", history: [] },
+
+  init() {
+    try {
+      const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          this.data.name = typeof parsed.name === "string" ? parsed.name.slice(0, 36) : "";
+          this.data.history = Array.isArray(parsed.history)
+            ? parsed.history.filter(this.isValidEntry).slice(0, PROFILE_HISTORY_LIMIT)
+            : [];
+        }
+      }
+    } catch (error) {}
+    const input = select("#profile-name-input");
+    if (input) input.value = this.data.name;
+    this.updateBadge();
+    this.render();
+  },
+
+  isValidEntry(entry) {
+    if (!entry || typeof entry !== "object") return false;
+    if (!HOUSES[entry.house] || !entry.percents || typeof entry.percents !== "object") return false;
+    return HOUSE_KEYS.every((k) => typeof entry.percents[k] === "number");
+  },
+
+  save() {
+    try { localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(this.data)); } catch (error) {}
+  },
+
+  setName(name) {
+    this.data.name = String(name || "").slice(0, 36);
+    this.save();
+  },
+
+  record(result, hadTiebreak) {
+    const entry = {
+      id: Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6),
+      date: new Date().toISOString(),
+      house: result.house,
+      ranked: result.ranked.slice(),
+      percents: { ...result.percents },
+      margin: result.margin,
+      hadTiebreak: !!hadTiebreak
+    };
+    this.data.history.unshift(entry);
+    if (this.data.history.length > PROFILE_HISTORY_LIMIT) this.data.history.length = PROFILE_HISTORY_LIMIT;
+    this.save();
+    this.updateBadge();
+    if (!select("#profile-drawer").hidden) this.render();
+  },
+
+  remove(id) {
+    this.data.history = this.data.history.filter((entry) => entry.id !== id);
+    this.save();
+    this.updateBadge();
+    this.render();
+    showToast("Запись удалена", "#icon-trash");
+  },
+
+  clearHistory() {
+    if (!this.data.history.length) return;
+    if (!confirm("Очистить всю историю распределений? Имя ученика останется.")) return;
+    this.data.history = [];
+    this.save();
+    this.updateBadge();
+    this.render();
+    showToast("История очищена", "#icon-trash");
+  },
+
+  updateBadge() {
+    const badge = select("#profile-count");
+    if (!badge) return;
+    const count = this.data.history.length;
+    badge.textContent = count > 99 ? "99+" : String(count);
+    badge.hidden = count === 0;
+  },
+
+  openEntry(id) {
+    const entry = this.data.history.find((item) => item.id === id);
+    if (!entry) return;
+    const ranked = Array.isArray(entry.ranked) && entry.ranked.length === 4
+      ? entry.ranked.slice()
+      : HOUSE_KEYS.slice().sort((a, b) => entry.percents[b] - entry.percents[a]);
+    quizState.result = {
+      house: entry.house,
+      ranked,
+      percents: { ...entry.percents },
+      margin: typeof entry.margin === "number" ? entry.margin : (entry.percents[ranked[0]] - entry.percents[ranked[1]]),
+      _recorded: true
+    };
+    quizState.hadTiebreak = !!entry.hadTiebreak;
+    closeProfile();
+    showResult({ record: false, archiveDate: entry.date });
+  },
+
+  exportJson() {
+    const payload = { version: 1, exportedAt: new Date().toISOString(), ...this.data };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "hogwarts-profile.json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 4000);
+    showToast("Профиль сохранён в JSON", "#icon-download");
+  },
+
+  async importJson(file) {
+    try {
+      const text = await file.text();
+      const parsed = JSON.parse(text);
+      if (!parsed || typeof parsed !== "object" || !Array.isArray(parsed.history)) {
+        showToast("Файл не похож на профиль", "#icon-close"); return;
+      }
+      const incoming = parsed.history.filter(this.isValidEntry);
+      if (!incoming.length && !parsed.name) {
+        showToast("В файле нет записей", "#icon-close"); return;
+      }
+      if (typeof parsed.name === "string" && parsed.name.trim() && !this.data.name.trim()) {
+        this.data.name = parsed.name.trim().slice(0, 36);
+        select("#profile-name-input").value = this.data.name;
+      }
+      const existingIds = new Set(this.data.history.map((e) => e.id));
+      let added = 0;
+      incoming.forEach((entry) => {
+        const key = entry.id || (entry.date + "-" + entry.house);
+        if (existingIds.has(key)) return;
+        existingIds.add(key);
+        this.data.history.push({ ...entry, id: key });
+        added++;
+      });
+      this.data.history.sort((a, b) => new Date(b.date) - new Date(a.date));
+      if (this.data.history.length > PROFILE_HISTORY_LIMIT) this.data.history.length = PROFILE_HISTORY_LIMIT;
+      this.save();
+      this.updateBadge();
+      this.render();
+      showToast(added ? `Добавлено записей: ${added}` : "Новых записей не нашлось", "#icon-check");
+    } catch (error) { showToast("Не удалось прочитать JSON", "#icon-close"); }
+  },
+
+  render() {
+    const history = this.data.history;
+    const summaryEl = select("#profile-summary");
+    const listEl = select("#profile-history");
+    select("#profile-clear").disabled = history.length === 0;
+
+    if (!history.length) {
+      summaryEl.hidden = true;
+      summaryEl.innerHTML = "";
+      listEl.innerHTML = `<div class="profile-empty">
+        <p>Шляпа ещё не вносила тебя в списки Хогвартса. Пройди распределение — и здесь сохранится вся твоя история.</p>
+        <button class="button button-gold small" id="profile-start-quiz"><svg class="icon"><use href="#icon-hat"/></svg>Пройти тест</button>
+      </div>`;
+      const startBtn = select("#profile-start-quiz");
+      if (startBtn) startBtn.onclick = () => { closeProfile(); goToSorting(); };
+      return;
+    }
+
+    const houseCounts = { g: 0, s: 0, r: 0, h: 0 };
+    const percentSums = { g: 0, s: 0, r: 0, h: 0 };
+    history.forEach((entry) => {
+      houseCounts[entry.house]++;
+      HOUSE_KEYS.forEach((k) => { percentSums[k] += entry.percents[k] || 0; });
+    });
+    const topHouseKey = HOUSE_KEYS.slice().sort((a, b) => houseCounts[b] - houseCounts[a] || percentSums[b] - percentSums[a])[0];
+    const topHouse = HOUSES[topHouseKey];
+    const avgOrder = HOUSE_KEYS.slice().sort((a, b) => percentSums[b] - percentSums[a]);
+
+    summaryEl.hidden = false;
+    summaryEl.innerHTML = `<div class="profile-summary">
+      <div class="profile-stats">
+        <div class="profile-stat"><span>Прохождений</span><b>${history.length}</b></div>
+        <div class="profile-stat"><span>Чаще всего</span><b style="color:${topHouse.accent}">${topHouse.name}</b></div>
+      </div>
+      <div class="profile-avg-title">Средний расклад по всем попыткам</div>
+      ${avgOrder.map((k) => {
+        const avg = Math.round(percentSums[k] / history.length);
+        return `<div class="profile-avg-row">
+          <span>${HOUSES[k].name}</span>
+          <div class="profile-avg-track"><div class="profile-avg-fill" style="width:${avg}%;background:linear-gradient(90deg,${HOUSES[k].primary},${HOUSES[k].accent})"></div></div>
+          <span class="profile-avg-pct">${avg}%</span>
+        </div>`;
+      }).join("")}
+    </div>`;
+
+    listEl.innerHTML = history.map((entry) => {
+      const house = HOUSES[entry.house];
+      const ranked = Array.isArray(entry.ranked) && entry.ranked.length === 4
+        ? entry.ranked
+        : HOUSE_KEYS.slice().sort((a, b) => entry.percents[b] - entry.percents[a]);
+      const runnerUp = HOUSES[ranked[1]];
+      const runnerPct = entry.percents[ranked[1]];
+      const breakdown = ranked.map((k, idx) =>
+        idx === 0 ? `<b>${HOUSES[k].name} ${entry.percents[k]}%</b>` : `${HOUSES[k].name} ${entry.percents[k]}%`
+      ).join(" · ");
+      const strip = ranked.map((k) =>
+        `<span style="width:${entry.percents[k]}%;background:${HOUSES[k].primary}"></span>`
+      ).join("");
+      return `<article class="history-card" style="--hc-primary:${house.primary};--hc-accent:${house.accent}">
+        <div class="history-top">
+          <div class="history-crest" data-crest="${entry.house}" data-size="46">${crestMarkup(entry.house, 46)}</div>
+          <div class="history-meta">
+            <div class="history-house">${house.name}</div>
+            <div class="history-date">${formatProfileDate(entry.date)}</div>
+            <div class="history-badges">
+              <span class="history-badge">${confidenceLabel(entry.margin)} · отрыв ${entry.margin}%</span>
+              ${entry.hadTiebreak ? '<span class="history-badge tie">уточнения</span>' : ""}
+            </div>
+          </div>
+        </div>
+        <div class="history-strip" aria-hidden="true">${strip}</div>
+        <div class="history-breakdown">${breakdown}</div>
+        ${runnerPct >= 20 ? `<div class="history-runner">Вторая грань — ${runnerUp.name} (${runnerPct}%)</div>` : ""}
+        <div class="history-actions">
+          <button class="button button-outline" data-open-entry="${escapeHtml(entry.id)}"><svg class="icon" style="width:15px;height:15px"><use href="#icon-eye"/></svg>Открыть</button>
+          <button class="mini-button" data-delete-entry="${escapeHtml(entry.id)}" title="Удалить запись"><svg class="icon"><use href="#icon-trash"/></svg></button>
+        </div>
+      </article>`;
+    }).join("");
+
+    listEl.querySelectorAll("[data-open-entry]").forEach((btn) => {
+      btn.onclick = () => this.openEntry(btn.dataset.openEntry);
+    });
+    listEl.querySelectorAll("[data-delete-entry]").forEach((btn) => {
+      btn.onclick = () => this.remove(btn.dataset.deleteEntry);
+    });
+  }
+};
+
+let profileHideTimer = 0, profileFocusRestore = null;
+function openProfile() {
+  profileFocusRestore = document.activeElement;
+  clearTimeout(profileHideTimer);
+  studentProfile.render();
+  const drawer = select("#profile-drawer");
+  drawer.hidden = false;
+  updateScrollLock();
+  requestAnimationFrame(() => drawer.classList.add("open"));
+  select("#profile-close").focus();
+}
+function closeProfile() {
+  const drawer = select("#profile-drawer");
+  if (drawer.hidden) return;
+  drawer.classList.remove("open");
+  clearTimeout(profileHideTimer);
+  profileHideTimer = setTimeout(() => { drawer.hidden = true; updateScrollLock(); }, 340);
+  if (profileFocusRestore && profileFocusRestore.focus) profileFocusRestore.focus();
+}
+
+select("#profile-button").onclick = openProfile;
+select("#result-profile").onclick = openProfile;
+select("#profile-close").onclick = closeProfile;
+select("#profile-scrim").onclick = closeProfile;
+select("#burger-profile").onclick = (event) => {
+  event.preventDefault();
+  select("#burger-menu").hidden = true;
+  select("#burger-button").setAttribute("aria-expanded", "false");
+  openProfile();
+};
+select("#profile-name-input").addEventListener("input", (event) => studentProfile.setName(event.target.value));
+select("#profile-export").onclick = () => studentProfile.exportJson();
+select("#profile-import").onclick = () => select("#profile-import-input").click();
+select("#profile-import-input").onchange = (event) => {
+  const file = event.target.files[0];
+  if (file) studentProfile.importJson(file);
+  event.target.value = "";
+};
+select("#profile-clear").onclick = () => studentProfile.clearHistory();
 
 /* ==========================================================================
    16. НАБЛЮДАТЕЛИ И ЗАПУСК
