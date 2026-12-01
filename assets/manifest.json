@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "crests": {
     "g": "assets/crests/g.webp",
     "s": "assets/crests/s.webp",
@@ -12,19 +12,25 @@
     "ron": "assets/portraits/ron.webp",
     "dumbledore": "assets/portraits/dumbledore.webp",
     "mcgonagall": "assets/portraits/mcgonagall.webp",
+    "sirius": "assets/portraits/sirius.webp",
     "snape": "assets/portraits/snape.webp",
     "slughorn": "assets/portraits/slughorn.webp",
     "riddle": "assets/portraits/riddle.webp",
-    "merlin": "assets/portraits/merlin.webp",
-    "regulus": "assets/portraits/regulus.webp",
+    "draco": "assets/portraits/draco.webp",
+    "bellatrix": "assets/portraits/bellatrix.webp",
+    "lucius": "assets/portraits/lucius.webp",
     "luna": "assets/portraits/luna.webp",
     "flitwick": "assets/portraits/flitwick.webp",
     "ollivander": "assets/portraits/ollivander.webp",
     "cho": "assets/portraits/cho.webp",
+    "trelawney": "assets/portraits/trelawney.webp",
+    "lockhart": "assets/portraits/lockhart.webp",
     "newt": "assets/portraits/newt.webp",
     "cedric": "assets/portraits/cedric.webp",
     "tonks": "assets/portraits/tonks.webp",
-    "sprout": "assets/portraits/sprout.webp"
+    "sprout": "assets/portraits/sprout.webp",
+    "ernie": "assets/portraits/ernie.webp",
+    "hannah": "assets/portraits/hannah.webp"
   },
   "music": "assets/music/theme.mp3"
 }
