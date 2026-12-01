@@ -1,22 +1,24 @@
 <!DOCTYPE html>
-<html lang="ru"><head>
+<html lang="ru">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0a0e24">
+<meta name="theme-color" content="#070a1a">
 <title>Распределяющая шляпа — узнай свой факультет Хогвартса</title>
-<meta name="description" content="24 вопроса и уточняющие вопросы шляпы: распределение по факультетам Хогвартса.">
+<meta name="description" content="Двадцать четыре вопроса и уточняющие вопросы шляпы: распределение по факультетам Хогвартса.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500;600;700&amp;family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500;600;700&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    ХОГВАРТС — один файл, два режима.
-   Обычная ссылка        — сайт для посетителей.
-   Ссылка с ?edit=1      — мастерская: загрузка ассетов и экспорт.
-   Ассеты для всех лежат в папке assets/ рядом с этим файлом.
+   Обычная ссылка   — сайт для посетителей.
+   Ссылка с ?edit=1 — мастерская: загрузка ассетов и экспорт.
+   Все гербы, портреты и музыка приходят из папки assets/.
    ============================================================ */
 :root{
-  --bg:#070a1a; --ink:#f1e6cf; --ink-dim:#b7ab90; --ink-faint:#8d8268;
+  --bg:#070a1a; --bg-surface:#0d1230; --bg-raised:#161d47;
+  --ink:#f1e6cf; --ink-dim:#b7ab90; --ink-faint:#8d8268;
   --gold:#e8b34b; --gold-light:#f6d488; --line:rgba(232,179,75,.22);
   --ok:#3fae7a; --warn:#e8b34b; --bad:#c4453c; --info:#5b82d6;
   --house-primary:#e8b34b; --house-secondary:#f6d488; --house-glow:rgba(232,179,75,.4);
@@ -91,7 +93,7 @@ h2{font-size:clamp(32px,4.6vw,52px);margin:12px 0}
 #burger-menu a{display:block;font-family:var(--font-display);font-weight:600;font-size:16px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);padding:13px 14px;border-radius:9px}
 #burger-menu a:hover{background:rgba(232,179,75,.1);color:var(--gold-light)}
 
-/* ---------- всплывающая панель музыки ---------- */
+/* ---------- панель музыки ---------- */
 .popup-panel{position:fixed;top:calc(var(--nav-height) + 10px);right:20px;z-index:60;width:min(360px,calc(100vw - 26px));max-height:calc(100dvh - var(--nav-height) - 26px);overflow-y:auto;overscroll-behavior:contain;padding:19px;border:1px solid rgba(232,179,75,.45);border-radius:14px;background:linear-gradient(165deg,rgba(22,29,71,.98),rgba(9,13,34,.99));box-shadow:0 24px 60px rgba(0,0,0,.6)}
 .panel-title{font-family:var(--font-display);font-weight:700;font-size:18px;color:var(--gold-light);margin-bottom:11px;display:flex;align-items:center;gap:9px}
 .radio-row{display:flex;align-items:center;gap:10px;padding:8px 9px;border-radius:9px;cursor:pointer;font-size:14.5px}
@@ -103,6 +105,7 @@ h2{font-size:clamp(32px,4.6vw,52px);margin:12px 0}
 .volume-row input{flex:1;accent-color:var(--gold);height:4px}
 .small-hint{font-size:12px;color:var(--ink-faint);line-height:1.5;margin-top:9px}
 .small-hint.warning{color:var(--warn)}
+.music-status{font-size:12.5px;color:var(--ink-dim);padding:8px 11px;border-radius:9px;background:rgba(13,18,48,.6);border:1px solid var(--line);margin-bottom:10px}
 
 /* ---------- первый экран ---------- */
 .hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:calc(var(--nav-height) + 36px) 0 110px}
@@ -123,7 +126,6 @@ h2{font-size:clamp(32px,4.6vw,52px);margin:12px 0}
 #hero-title{font-size:clamp(28px,7.6vw,90px);margin:18px 0 16px;background:linear-gradient(175deg,#fff6e0 12%,#f6d488 46%,#c9882e 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
 #hero-title .title-line{display:block;white-space:nowrap}
 .hero-lead{font-size:clamp(16px,2.2vw,20px);font-weight:300;color:var(--ink-dim);max-width:620px;margin:0 auto 30px}
-.hero-lead em{color:var(--ink);font-style:italic}
 .hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .hero-facts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:32px}
 .fact-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:13.5px;color:var(--ink-dim);background:rgba(13,18,48,.5)}
@@ -142,14 +144,54 @@ h2{font-size:clamp(32px,4.6vw,52px);margin:12px 0}
 .step-card .icon{width:32px;height:32px;color:var(--gold-light);margin:14px 0 10px}
 .step-card h3{font-size:24px;margin-bottom:7px}
 .step-card p{color:var(--ink-dim);font-size:15.5px}
+
+/* ---------- песня шляпы ---------- */
 .hat-song{text-align:center}
 .hat-small{width:104px;margin:0 auto 6px}
-.hat-small svg,.hat-large svg,.ceremony-hat svg{width:100%;height:auto;display:block}
-.hat-song blockquote{font-family:var(--font-display);font-weight:600;font-size:clamp(20px,3vw,29px);line-height:1.6;max-width:750px;margin:20px auto 16px;white-space:pre-line}
+.hat-small svg,.hat-large svg,.ceremony-hat svg,.hat-drop-hat svg{width:100%;height:auto;display:block}
+.hat-song blockquote{font-family:var(--font-display);font-weight:600;font-size:clamp(20px,3vw,29px);line-height:1.65;max-width:760px;margin:20px auto 14px;white-space:pre-line}
 .hat-song cite{font-style:italic;color:var(--ink-faint);font-size:15.5px}
+.song-hint{font-size:12.5px;color:var(--ink-faint);font-style:italic;margin-top:14px}
+
+/* названия факультетов в песне — в цветах самих факультетов */
+.house-word{
+  font:inherit;display:inline;padding:0;border-radius:4px;
+  background:linear-gradient(120deg,var(--word-from),var(--word-to));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 12px var(--word-glow));
+  transition:filter .25s;
+}
+.house-word::after{content:"";display:block;height:1px;margin-top:-2px;background:linear-gradient(90deg,var(--word-from),var(--word-to));opacity:0;transition:opacity .25s}
+.house-word:hover,.house-word:focus-visible{filter:drop-shadow(0 0 20px var(--word-glow)) brightness(1.15)}
+.house-word:hover::after,.house-word:focus-visible::after{opacity:.75}
+
+/* ---------- заглушки ассетов ---------- */
+.asset-plate{
+  position:relative;display:grid;place-items:center;overflow:hidden;
+  container-type:inline-size;
+  width:var(--plate-size,120px);max-width:100%;aspect-ratio:var(--plate-ratio,220/272);
+  border:1px solid var(--plate-line);border-radius:10px;
+  background:linear-gradient(165deg,var(--plate-glow),rgba(7,10,26,.92));
+}
+.asset-plate::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,var(--plate-glow),transparent 70%)}
+.plate-mark{
+  position:relative;font-family:var(--font-display);font-weight:700;
+  letter-spacing:.04em;color:var(--plate-accent);
+  font-size:calc(var(--plate-size,120px) * .36);
+  font-size:38cqw;
+  text-shadow:0 0 18px var(--plate-glow);
+}
 
 /* ---------- тест ---------- */
-.quiz-card{max-width:850px;margin:36px auto 0;border:1px solid rgba(232,179,75,.34);border-radius:20px;background:linear-gradient(170deg,rgba(24,31,76,.78),rgba(9,13,34,.92));box-shadow:0 30px 80px rgba(0,0,0,.5);position:relative;padding:34px 38px 30px;scroll-margin-top:calc(var(--nav-height) + 12px)}
+.quiz-card{max-width:850px;margin:36px auto 0;border:1px solid rgba(232,179,75,.34);border-radius:20px;background:linear-gradient(170deg,rgba(24,31,76,.78),rgba(9,13,34,.92));box-shadow:0 30px 80px rgba(0,0,0,.5);position:relative;padding:34px 38px 30px;scroll-margin-top:calc(var(--nav-height) + 12px);overflow:hidden}
+.quiz-card.arriving{animation:card-arrive .7s cubic-bezier(.2,.85,.25,1) backwards}
+@keyframes card-arrive{
+  0%{opacity:0;transform:translateY(26px) scale(.965);box-shadow:0 0 0 rgba(232,179,75,0)}
+  60%{opacity:1}
+  100%{opacity:1;transform:none;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+}
+.quiz-card.arriving::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-50%;background:linear-gradient(100deg,transparent,rgba(246,212,136,.16),transparent);animation:card-sheen .9s ease-out .12s backwards;pointer-events:none}
+@keyframes card-sheen{from{left:-50%}to{left:115%}}
 .quiz-header{display:flex;align-items:center;gap:16px;margin-bottom:8px}
 #question-counter{font-family:var(--font-display);font-weight:600;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
 .progress-track{flex:1;height:6px;border-radius:4px;background:rgba(241,230,207,.1);position:relative}
@@ -165,7 +207,8 @@ h2{font-size:clamp(32px,4.6vw,52px);margin:12px 0}
 #question-body.slide-in-right{opacity:0;transform:translateX(24px);transition:none}
 #question-text{font-family:var(--font-display);font-weight:600;font-size:clamp(21px,3.2vw,29px);line-height:1.3;margin-bottom:22px;min-height:2.4em}
 #answer-list{display:grid;gap:11px}
-.answer{display:flex;align-items:center;gap:15px;text-align:left;padding:14px 17px;border:1px solid rgba(232,179,75,.24);border-radius:12px;background:rgba(13,18,48,.55);font-size:16px;line-height:1.45;transition:transform .2s,border-color .2s,background .2s}
+.answer{display:flex;align-items:center;gap:15px;text-align:left;padding:14px 17px;border:1px solid rgba(232,179,75,.24);border-radius:12px;background:rgba(13,18,48,.55);font-size:16px;line-height:1.45;transition:transform .2s,border-color .2s,background .2s;animation:answer-cascade .34s ease backwards;animation-delay:calc(var(--order,0) * 55ms)}
+@keyframes answer-cascade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .answer .answer-key{flex:none;width:32px;height:32px;display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:15px;color:var(--gold-light);border:1px solid rgba(232,179,75,.45);transform:rotate(45deg);border-radius:7px}
 .answer .answer-key span{transform:rotate(-45deg)}
 .answer.selected{border-color:var(--gold-light);background:linear-gradient(120deg,rgba(242,193,78,.22),rgba(232,179,75,.08))}
@@ -181,28 +224,61 @@ h2{font-size:clamp(32px,4.6vw,52px);margin:12px 0}
 .hat-large{width:160px;margin:0 auto 8px;animation:hat-idle 4.5s ease-in-out infinite}
 @keyframes hat-idle{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1.4deg)}}
 #quiz-intro h3,#quiz-finished h3{font-size:27px;margin-bottom:7px}
-#quiz-intro p,#quiz-finished p{color:var(--ink-dim);max-width:490px;margin:0 auto 22px}
+#quiz-intro p,#quiz-finished p{color:var(--ink-dim);max-width:520px;margin:0 auto 22px}
+
+/* ---------- надевание шляпы ---------- */
+#hat-drop{position:fixed;inset:0;z-index:82;display:grid;place-items:center;opacity:0;transition:opacity .28s;pointer-events:none}
+#hat-drop.shown{opacity:1;pointer-events:auto}
+.hat-drop-veil{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,rgba(9,13,34,.62),rgba(5,7,18,.985) 72%);animation:veil-close .5s ease backwards}
+@keyframes veil-close{from{opacity:0}to{opacity:1}}
+#hat-drop.lifting .hat-drop-veil{animation:veil-lift .46s ease forwards}
+@keyframes veil-lift{from{opacity:1}to{opacity:0}}
+.hat-drop-hat{position:relative;width:min(300px,66vw);animation:hat-descend .9s cubic-bezier(.25,1.45,.45,1) backwards;filter:drop-shadow(0 26px 50px rgba(0,0,0,.6))}
+@keyframes hat-descend{
+  0%{opacity:0;transform:translateY(-118vh) scale(1.35) rotate(-16deg)}
+  35%{opacity:1}
+  72%{transform:translateY(10px) scale(.98) rotate(2deg)}
+  86%{transform:translateY(-5px) scale(1.02) rotate(-1deg)}
+  100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}
+}
+#hat-drop.lifting .hat-drop-hat{animation:hat-lift-away .46s ease forwards}
+@keyframes hat-lift-away{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-70px) scale(1.12)}}
+.hat-drop-phrase{position:absolute;left:0;right:0;bottom:16%;text-align:center;font-family:var(--font-display);font-weight:600;font-size:clamp(19px,3vw,26px);color:var(--gold-light);letter-spacing:.06em;padding:0 22px;animation:phrase-in .5s ease .5s backwards}
+@keyframes phrase-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#hat-drop.lifting .hat-drop-phrase{animation:phrase-out .3s ease forwards}
+@keyframes phrase-out{to{opacity:0}}
+.hat-drop-skip{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:12px;color:var(--ink-faint);font-style:italic}
 
 /* ---------- церемония ---------- */
-#ceremony{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(ellipse at 50% 42%,rgba(21,27,66,.97),rgba(7,10,26,.995));opacity:0;transition:opacity .35s;cursor:pointer}
+#ceremony{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(ellipse at 50% 42%,rgba(21,27,66,.97),rgba(7,10,26,.995));opacity:0;transition:opacity .35s;cursor:pointer;overflow:hidden}
 #ceremony.shown{opacity:1}
-.ceremony-hat{width:min(220px,54vw)}
+.ceremony-rays{position:absolute;width:170vmax;height:170vmax;left:50%;top:44%;translate:-50% -50%;opacity:0;pointer-events:none;background:conic-gradient(from 0deg,transparent 0deg,var(--house-glow) 4deg,transparent 12deg,transparent 30deg,var(--house-glow) 34deg,transparent 42deg,transparent 60deg,var(--house-glow) 64deg,transparent 72deg,transparent 90deg,var(--house-glow) 94deg,transparent 102deg,transparent 120deg,var(--house-glow) 124deg,transparent 132deg,transparent 150deg,var(--house-glow) 154deg,transparent 162deg,transparent 180deg,var(--house-glow) 184deg,transparent 192deg,transparent 210deg,var(--house-glow) 214deg,transparent 222deg,transparent 240deg,var(--house-glow) 244deg,transparent 252deg,transparent 270deg,var(--house-glow) 274deg,transparent 282deg,transparent 300deg,var(--house-glow) 304deg,transparent 312deg,transparent 330deg,var(--house-glow) 334deg,transparent 342deg);mask-image:radial-gradient(circle,transparent 12%,#000 34%,transparent 70%);-webkit-mask-image:radial-gradient(circle,transparent 12%,#000 34%,transparent 70%)}
+#ceremony.announce .ceremony-rays{animation:rays-bloom 1.5s ease-out forwards}
+@keyframes rays-bloom{0%{opacity:0;rotate:0deg;scale:.6}25%{opacity:.75}100%{opacity:0;rotate:34deg;scale:1.25}}
+.ceremony-hat{width:min(220px,54vw);position:relative;z-index:2}
 #ceremony.shown .ceremony-hat{animation:hat-wobble 1.05s ease-in-out infinite}
 @keyframes hat-wobble{0%,100%{transform:rotate(-2.6deg)}50%{transform:rotate(2.6deg) translateY(-7px)}}
+#ceremony.announce .ceremony-hat{animation:hat-announce .8s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes hat-announce{0%{transform:scale(1)}40%{transform:scale(1.16) translateY(-14px) rotate(-4deg)}100%{transform:scale(1.04) translateY(-6px)}}
 .hat-mouth{transform-box:fill-box;transform-origin:50% 50%}
 #ceremony.shown .hat-mouth{animation:hat-talk .42s ease-in-out infinite alternate}
 @keyframes hat-talk{from{transform:scaleY(.45)}to{transform:scaleY(1.25)}}
-#ceremony-phrase{font-family:var(--font-display);font-weight:600;font-size:clamp(23px,4vw,33px);color:var(--gold-light);opacity:0;transform:translateY(8px);transition:.25s;text-align:center;min-height:1.4em;padding:0 20px}
+#ceremony-phrase{position:relative;z-index:2;font-family:var(--font-display);font-weight:600;font-size:clamp(23px,4vw,33px);color:var(--gold-light);opacity:0;transform:translateY(8px);transition:.25s;text-align:center;min-height:1.4em;padding:0 20px}
 #ceremony-phrase.shown{opacity:1;transform:none}
-#ceremony.announce #ceremony-phrase{color:#fff6e0;font-size:clamp(32px,6vw,54px);text-shadow:0 0 34px var(--house-glow)}
-.ceremony-skip{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:12px;color:var(--ink-faint);font-style:italic}
+#ceremony.announce #ceremony-phrase{color:#fff6e0;font-size:clamp(32px,6vw,54px);text-shadow:0 0 34px var(--house-glow);animation:name-pop .7s cubic-bezier(.2,1.4,.35,1) backwards}
+@keyframes name-pop{0%{opacity:0;transform:scale(.7);filter:blur(9px)}55%{opacity:1;filter:blur(0)}100%{opacity:1;transform:scale(1)}}
+#ceremony.announce::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 44%,rgba(255,246,224,.92),transparent 60%);animation:announce-flash .75s ease-out forwards;pointer-events:none;z-index:3}
+@keyframes announce-flash{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+.ceremony-skip{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:12px;color:var(--ink-faint);font-style:italic;z-index:4}
 
 /* ---------- результат ---------- */
 #result-section{padding:92px 0 84px;background:radial-gradient(ellipse 70% 55% at 50% 0%,var(--house-glow),transparent 70%)}
 .result-grid{display:grid;grid-template-columns:330px 1fr;gap:50px;align-items:start;margin-top:32px}
 .result-crest{position:relative;text-align:center}
-.result-crest::before{content:"";position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(circle,var(--house-glow),transparent 68%);z-index:0}
-.result-crest svg,.result-crest img{position:relative;z-index:1;width:min(300px,72vw);filter:drop-shadow(0 20px 46px rgba(0,0,0,.55))}
+.result-crest::before{content:"";position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(circle,var(--house-glow),transparent 68%);z-index:0;animation:crest-glow 3.4s ease-in-out infinite alternate}
+@keyframes crest-glow{from{opacity:.55;transform:scale(.95)}to{opacity:1;transform:scale(1.05)}}
+.result-crest img,.result-crest .asset-plate{position:relative;z-index:1;width:min(300px,72vw);margin:0 auto;filter:drop-shadow(0 20px 46px rgba(0,0,0,.55));animation:crest-arrive .95s cubic-bezier(.2,.9,.25,1.2) backwards}
+@keyframes crest-arrive{0%{opacity:0;transform:scale(.55) rotate(-7deg)}60%{opacity:1}100%{opacity:1;transform:none}}
 .result-tags{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:20px;position:relative;z-index:1}
 .result-tag{display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:999px;border:1px solid var(--house-secondary);color:var(--house-secondary);font-size:13.5px;background:rgba(7,10,26,.55)}
 .result-tag .icon{width:13px;height:13px}
@@ -229,12 +305,24 @@ h2{font-size:clamp(32px,4.6vw,52px);margin:12px 0}
 .bar-percent{font-family:var(--font-display);font-weight:700;font-size:16px;text-align:right;color:var(--ink-dim)}
 .bar-row.winner .bar-percent{color:var(--house-secondary)}
 .result-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+#result-section.arriving .result-grid>div:last-child>*{animation:result-item .55s ease backwards}
+@keyframes result-item{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#result-section.arriving .result-grid>div:last-child>*:nth-child(1){animation-delay:.06s}
+#result-section.arriving .result-grid>div:last-child>*:nth-child(2){animation-delay:.13s}
+#result-section.arriving .result-grid>div:last-child>*:nth-child(3){animation-delay:.2s}
+#result-section.arriving .result-grid>div:last-child>*:nth-child(4){animation-delay:.27s}
+#result-section.arriving .result-grid>div:last-child>*:nth-child(5){animation-delay:.34s}
+#result-section.arriving .result-grid>div:last-child>*:nth-child(6){animation-delay:.41s}
+#result-section.arriving .result-grid>div:last-child>*:nth-child(7){animation-delay:.48s}
+#result-section.arriving .result-grid>div:last-child>*:nth-child(8){animation-delay:.55s}
+#result-section.arriving .result-grid>div:last-child>*:nth-child(9){animation-delay:.62s}
+#result-section.arriving .result-grid>div:last-child>*:nth-child(10){animation-delay:.69s}
 
 /* ---------- факультеты ---------- */
 #houses-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:38px}
 .house-card{position:relative;border:1px solid var(--line);border-radius:18px;padding:26px 20px 22px;text-align:center;background:linear-gradient(172deg,rgba(22,29,71,.6),rgba(9,13,34,.88));overflow:hidden;transition:transform .3s,border-color .3s}
 .house-card::before{content:"";position:absolute;top:0;left:0;right:0;height:120px;background:radial-gradient(ellipse 90% 100% at 50% 0%,var(--card-glow),transparent 72%);opacity:.5}
-.house-card svg,.house-card img{position:relative;width:126px;max-width:100%}
+.house-card img,.house-card .asset-plate{position:relative;width:126px;max-width:100%;margin:0 auto}
 .house-card h3{font-size:25px;margin:12px 0 2px;color:var(--card-accent)}
 .house-card .latin{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:9px}
 .house-card .traits{font-size:14px;color:var(--ink-dim);min-height:42px}
@@ -249,7 +337,7 @@ h2{font-size:clamp(32px,4.6vw,52px);margin:12px 0}
 #house-dossier.open .drawer-body,#workshop.open .drawer-body{transform:none}
 .drawer-close{position:sticky;top:0;float:right;width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;color:var(--ink-dim);background:rgba(10,14,36,.92);z-index:2}
 .dossier-crest{text-align:center;margin:4px 0 12px}
-.dossier-crest svg,.dossier-crest img{width:160px;max-width:66%}
+.dossier-crest img,.dossier-crest .asset-plate{width:160px;max-width:66%;margin:0 auto}
 #dossier-content h3{font-size:clamp(28px,7vw,36px);text-align:center;color:var(--dossier-accent)}
 #dossier-content .latin{text-align:center;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:14px}
 #dossier-content .motto{text-align:center;font-style:italic;color:var(--dossier-accent);font-size:17px;margin-bottom:16px}
@@ -265,7 +353,8 @@ h2{font-size:clamp(32px,4.6vw,52px);margin:12px 0}
 .alumni-button{display:inline-flex;align-items:center;gap:8px;padding:5px 14px 5px 5px;border-radius:999px;border:1px solid var(--dossier-primary);color:var(--dossier-accent);font-size:14px;background:rgba(7,10,26,.55);transition:.2s;text-align:left}
 .alumni-button.active{background:var(--dossier-glow);border-color:var(--dossier-accent)}
 .alumni-thumb{width:27px;height:33px;flex:none;border-radius:7px;overflow:hidden;display:grid;place-items:center;background:rgba(0,0,0,.25)}
-.alumni-thumb svg,.alumni-thumb img{width:27px;height:33px;object-fit:cover;display:block}
+.alumni-thumb img{width:27px;height:33px;object-fit:cover;display:block}
+.alumni-thumb .asset-plate{width:27px;border-radius:6px;border:none}
 .common-room{padding:14px 16px;border-left:3px solid var(--dossier-primary);border-radius:0 12px 12px 0;background:rgba(13,18,48,.55);color:var(--ink-dim);font-size:15px;font-style:italic}
 
 /* ---------- карточка персонажа ---------- */
@@ -274,8 +363,8 @@ h2{font-size:clamp(32px,4.6vw,52px);margin:12px 0}
 #character-close{position:absolute;top:11px;right:11px;width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:9px;color:var(--ink-dim);background:rgba(10,14,36,.9);z-index:3}
 .character-head{display:flex;gap:15px;align-items:flex-start;padding-right:36px}
 .character-portrait{flex:none;width:106px}
-.character-portrait svg{width:106px;height:auto;display:block}
 .character-portrait img{width:106px;height:127px;object-fit:cover;border-radius:12px;border:2px solid var(--char-accent);display:block}
+.character-portrait .asset-plate{width:106px;--plate-ratio:106/127}
 .character-house{font-family:var(--font-display);font-weight:600;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--char-accent);margin-bottom:3px}
 #character-name{font-family:var(--font-display);font-weight:700;font-size:24px;line-height:1.12;margin-bottom:5px}
 #character-role{font-size:13.5px;color:var(--ink-dim);font-style:italic;line-height:1.4}
@@ -293,7 +382,8 @@ h2{font-size:clamp(32px,4.6vw,52px);margin:12px 0}
 .asset-slot.unsaved{border-color:rgba(232,179,75,.6)}
 .asset-slot .slot-row{display:flex;gap:11px;align-items:center}
 .slot-thumb{width:50px;height:50px;flex:none;border-radius:8px;display:grid;place-items:center;overflow:hidden;background-color:#262c48;background-image:linear-gradient(45deg,#1b2038 25%,transparent 25%),linear-gradient(-45deg,#1b2038 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#1b2038 75%),linear-gradient(-45deg,transparent 75%,#1b2038 75%);background-size:12px 12px;background-position:0 0,0 6px,6px -6px,-6px 0}
-.slot-thumb svg,.slot-thumb img{width:94%;height:94%;object-fit:contain}
+.slot-thumb img{width:94%;height:94%;object-fit:contain}
+.slot-thumb .asset-plate{width:46px}
 .slot-info{flex:1;min-width:0}
 .slot-info b{display:block;font-family:var(--font-display);font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .slot-path{font-family:var(--font-mono);font-size:10.5px;color:var(--ink-faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -399,9 +489,10 @@ h2{font-size:clamp(32px,4.6vw,52px);margin:12px 0}
   #character-card{left:0!important;right:0!important;top:auto!important;bottom:0!important;width:100%;max-height:84dvh;border-radius:18px 18px 0 0;transform:translateY(100%);padding:22px 18px calc(24px + env(safe-area-inset-bottom))}
   #character-card.open{transform:none}
   .character-portrait{width:92px}
-  .character-portrait svg{width:92px}
   .character-portrait img{width:92px;height:110px}
+  .character-portrait .asset-plate{width:92px;--plate-ratio:92/110}
   .footer-links{margin-left:0}
+  .ceremony-rays{display:none}
 }
 @media (max-width:620px){
   #houses-grid{grid-template-columns:1fr}
@@ -416,49 +507,50 @@ h2{font-size:clamp(32px,4.6vw,52px);margin:12px 0}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .entrance,.scroll-reveal{opacity:1;transform:none}
+  .ceremony-rays{display:none}
 }
 </style>
 </head>
-<body class="">
+<body>
 
 <!-- ===== иконки ===== -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="icon-hat" viewBox="0 0 24 24"><path d="M5 16.5C7 12 8.5 7.5 11 5c1.3-1.3 3-2 4.5-1.7-.6 1.4-.2 2.6.8 3.7 1.6 1.8 2.3 4.6 1.9 7.5"></path><path d="M3.5 16.5c4-1.8 13-1.8 17 0-3 2.2-13 2.2-17 0Z"></path></symbol>
-<symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.2V12c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V5.2Z"></path></symbol>
-<symbol id="icon-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"></path></symbol>
-<symbol id="icon-quill" viewBox="0 0 24 24"><path d="M20 4c-6 0-11 3-13 9l-3 7 7-3c6-2 9-7 9-13Z"></path></symbol>
-<symbol id="icon-sound-on" viewBox="0 0 24 24"><path d="M4 10v4h3l4 4V6L7 10H4Z"></path><path d="M15 9c1.5 1.5 1.5 4.5 0 6"></path></symbol>
-<symbol id="icon-sound-off" viewBox="0 0 24 24"><path d="M4 10v4h3l4 4V6L7 10H4Z"></path><path d="M15.5 9.5l5 5M20.5 9.5l-5 5"></path></symbol>
-<symbol id="icon-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"></path><circle cx="6.5" cy="18" r="2.5"></circle><circle cx="17.5" cy="16" r="2.5"></circle></symbol>
-<symbol id="icon-upload" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 19h14"></path></symbol>
-<symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 4v10M8 10l4 4 4-4M5 19h14"></path></symbol>
-<symbol id="icon-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></symbol>
-<symbol id="icon-redo" viewBox="0 0 24 24"><path d="M20 8a8 8 0 1 0 2 6M20 3v5h-5"></path></symbol>
-<symbol id="icon-undo" viewBox="0 0 24 24"><path d="M4 8a8 8 0 1 1-2 6M4 3v5h5"></path></symbol>
-<symbol id="icon-left" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"></path></symbol>
-<symbol id="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></symbol>
-<symbol id="icon-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></symbol>
-<symbol id="icon-star" viewBox="0 0 24 24"><path d="M12 4l2 5 5.5.4-4.2 3.6 1.3 5.4L12 15.5 7.4 18.4l1.3-5.4L4.5 9.4 10 9Z"></path></symbol>
-<symbol id="icon-scale" viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M5 7l-3 6a3 3 0 0 0 6 0ZM19 7l-3 6a3 3 0 0 0 6 0ZM8 21h8"></path></symbol>
-<symbol id="icon-scroll" viewBox="0 0 24 24"><path d="M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM12 7v4"></path></symbol>
-<symbol id="icon-edit" viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16ZM14 6l4 4"></path></symbol>
-<symbol id="icon-move" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"></path></symbol>
-<symbol id="icon-wand" viewBox="0 0 24 24"><path d="M4 20L16 8M14 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1Z"></path></symbol>
-<symbol id="icon-eraser" viewBox="0 0 24 24"><path d="M8 20H5l-2-3 9-9 6 6-7 6ZM12 8l5-5 6 6-5 5M8 20h12"></path></symbol>
-<symbol id="icon-crop" viewBox="0 0 24 24"><path d="M6 2v16h16M2 6h16v16"></path></symbol>
-<symbol id="icon-flip" viewBox="0 0 24 24"><path d="M12 3v18M9 7L4 12l5 5ZM15 7l5 5-5 5Z"></path></symbol>
-<symbol id="icon-rotate" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"></path></symbol>
-<symbol id="icon-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></symbol>
-<symbol id="icon-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4ZM3 7l9 4 9-4M12 11v10"></path></symbol>
-<symbol id="icon-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></symbol>
-<symbol id="icon-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8Z"></path></symbol>
-<symbol id="icon-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"></rect></symbol>
-<symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></symbol>
+<symbol id="icon-hat" viewBox="0 0 24 24"><path d="M5 16.5C7 12 8.5 7.5 11 5c1.3-1.3 3-2 4.5-1.7-.6 1.4-.2 2.6.8 3.7 1.6 1.8 2.3 4.6 1.9 7.5"/><path d="M3.5 16.5c4-1.8 13-1.8 17 0-3 2.2-13 2.2-17 0Z"/></symbol>
+<symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.2V12c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V5.2Z"/></symbol>
+<symbol id="icon-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/></symbol>
+<symbol id="icon-quill" viewBox="0 0 24 24"><path d="M20 4c-6 0-11 3-13 9l-3 7 7-3c6-2 9-7 9-13Z"/></symbol>
+<symbol id="icon-sound-on" viewBox="0 0 24 24"><path d="M4 10v4h3l4 4V6L7 10H4Z"/><path d="M15 9c1.5 1.5 1.5 4.5 0 6"/></symbol>
+<symbol id="icon-sound-off" viewBox="0 0 24 24"><path d="M4 10v4h3l4 4V6L7 10H4Z"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></symbol>
+<symbol id="icon-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol>
+<symbol id="icon-upload" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 19h14"/></symbol>
+<symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 4v10M8 10l4 4 4-4M5 19h14"/></symbol>
+<symbol id="icon-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+<symbol id="icon-redo" viewBox="0 0 24 24"><path d="M20 8a8 8 0 1 0 2 6M20 3v5h-5"/></symbol>
+<symbol id="icon-undo" viewBox="0 0 24 24"><path d="M4 8a8 8 0 1 1-2 6M4 3v5h5"/></symbol>
+<symbol id="icon-left" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></symbol>
+<symbol id="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="icon-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+<symbol id="icon-star" viewBox="0 0 24 24"><path d="M12 4l2 5 5.5.4-4.2 3.6 1.3 5.4L12 15.5 7.4 18.4l1.3-5.4L4.5 9.4 10 9Z"/></symbol>
+<symbol id="icon-scale" viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M5 7l-3 6a3 3 0 0 0 6 0ZM19 7l-3 6a3 3 0 0 0 6 0ZM8 21h8"/></symbol>
+<symbol id="icon-scroll" viewBox="0 0 24 24"><path d="M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM12 7v4"/></symbol>
+<symbol id="icon-edit" viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16ZM14 6l4 4"/></symbol>
+<symbol id="icon-move" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></symbol>
+<symbol id="icon-wand" viewBox="0 0 24 24"><path d="M4 20L16 8M14 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1Z"/></symbol>
+<symbol id="icon-eraser" viewBox="0 0 24 24"><path d="M8 20H5l-2-3 9-9 6 6-7 6ZM12 8l5-5 6 6-5 5M8 20h12"/></symbol>
+<symbol id="icon-crop" viewBox="0 0 24 24"><path d="M6 2v16h16M2 6h16v16"/></symbol>
+<symbol id="icon-flip" viewBox="0 0 24 24"><path d="M12 3v18M9 7L4 12l5 5ZM15 7l5 5-5 5Z"/></symbol>
+<symbol id="icon-rotate" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></symbol>
+<symbol id="icon-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="icon-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4ZM3 7l9 4 9-4M12 11v10"/></symbol>
+<symbol id="icon-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+<symbol id="icon-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8Z"/></symbol>
+<symbol id="icon-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+<symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
 </svg>
 
-<canvas id="starfield" aria-hidden="true" class=""></canvas>
+<canvas id="starfield" aria-hidden="true"></canvas>
 <div class="aurora aurora-1" aria-hidden="true"></div>
 <div class="aurora aurora-2" aria-hidden="true"></div>
 <div class="aurora aurora-3" aria-hidden="true"></div>
@@ -467,38 +559,38 @@ h2{font-size:clamp(32px,4.6vw,52px);margin:12px 0}
 <!-- ===== шапка ===== -->
 <header class="site-nav">
   <div class="container">
-    <a class="brand" href="#hero"><svg class="icon"><use href="#icon-hat"></use></svg><span>Хогвартс</span></a>
+    <a class="brand" href="#hero"><svg class="icon"><use href="#icon-hat"/></svg><span>Хогвартс</span></a>
     <nav class="nav-links" aria-label="Разделы">
-      <a href="#sorting" data-section-link="sorting" class="">Распределение</a>
-      <a href="#houses" data-section-link="houses" class="active">Факультеты</a>
-      <a href="#song" data-section-link="song" class="">Песня</a>
+      <a href="#sorting" data-section-link="sorting">Распределение</a>
+      <a href="#houses" data-section-link="houses">Факультеты</a>
+      <a href="#song" data-section-link="song">Песня</a>
     </nav>
-    <button id="burger-button" class="nav-button" aria-expanded="false" aria-controls="burger-menu" title="Меню"><svg class="icon"><use href="#icon-menu"></use></svg></button>
-    <button id="workshop-button" class="nav-button workshop" title="Мастерская" hidden=""><svg class="icon"><use href="#icon-edit"></use></svg><span class="button-text">мастерская</span></button>
-    <button id="music-button" class="nav-button" title="Музыка"><svg class="icon"><use href="#icon-music"></use></svg><span class="button-text">музыка</span></button>
-    <button id="sound-button" class="nav-button" aria-pressed="true" title="Звук"><svg class="icon"><use id="sound-icon" href="#icon-sound-on"></use></svg><span class="button-text" id="sound-label">звук вкл</span><span class="status-dot"></span></button>
+    <button id="burger-button" class="nav-button" aria-expanded="false" aria-controls="burger-menu" title="Меню"><svg class="icon"><use href="#icon-menu"/></svg></button>
+    <button id="workshop-button" class="nav-button workshop" hidden title="Мастерская"><svg class="icon"><use href="#icon-edit"/></svg><span class="button-text">мастерская</span></button>
+    <button id="music-button" class="nav-button" title="Музыка"><svg class="icon"><use href="#icon-music"/></svg><span class="button-text">музыка</span></button>
+    <button id="sound-button" class="nav-button" aria-pressed="true" title="Звук"><svg class="icon"><use id="sound-icon" href="#icon-sound-on"/></svg><span class="button-text" id="sound-label">звук вкл</span><span class="status-dot"></span></button>
     <button id="nav-cta" class="button button-gold">Пройти тест</button>
   </div>
 </header>
 
-<nav id="burger-menu" hidden="" aria-label="Мобильное меню">
+<nav id="burger-menu" hidden aria-label="Мобильное меню">
   <a href="#sorting">Распределение</a>
   <a href="#houses">Факультеты</a>
   <a href="#song">Песня шляпы</a>
 </nav>
 
 <!-- ===== панель музыки ===== -->
-<div id="music-panel" class="popup-panel" hidden="">
-  <div class="panel-title"><svg class="icon"><use href="#icon-music"></use></svg>Фоновая музыка</div>
-  <label class="radio-row"><input type="radio" name="music-source" value="builtin" checked="">Встроенная мелодия шкатулки</label>
-  <label class="radio-row unavailable" id="option-shared"><input type="radio" name="music-source" value="shared">Трек сайта (assets)</label>
-  <label class="radio-row unavailable" id="option-workshop"><input type="radio" name="music-source" value="workshop">Трек мастерской</label>
-  <label class="radio-row"><input type="radio" name="music-source" value="personal">Свой трек (только у тебя)</label>
+<div id="music-panel" class="popup-panel" hidden>
+  <div class="panel-title"><svg class="icon"><use href="#icon-music"/></svg>Фоновая музыка</div>
+  <div class="music-status" id="music-status">Ищем трек сайта…</div>
+  <label class="radio-row unavailable" id="option-shared"><input type="radio" name="music-source" value="shared">Трек сайта</label>
+  <label class="radio-row unavailable" id="option-workshop" hidden><input type="radio" name="music-source" value="workshop">Трек мастерской</label>
+  <label class="radio-row"><input type="radio" name="music-source" value="personal">Свой трек</label>
   <div class="track-name" id="personal-track-name">Свой трек не загружен</div>
-  <button id="personal-track-upload" class="button button-outline small"><svg class="icon"><use href="#icon-upload"></use></svg>Загрузить аудио</button>
-  <input id="personal-track-input" type="file" accept="audio/*" hidden="">
-  <div class="volume-row"><svg class="icon"><use href="#icon-sound-on"></use></svg><input id="music-volume" type="range" min="0" max="100" value="55" aria-label="Громкость музыки"></div>
-  <p class="small-hint">Свой трек играет только в твоём браузере. Чтобы музыка была у всех — загрузи её в мастерской и выложи набор в репозиторий.</p>
+  <button id="personal-track-upload" class="button button-outline small"><svg class="icon"><use href="#icon-upload"/></svg>Загрузить аудио</button>
+  <input id="personal-track-input" type="file" accept="audio/*" hidden>
+  <div class="volume-row"><svg class="icon"><use href="#icon-sound-on"/></svg><input id="music-volume" type="range" min="0" max="100" value="55" aria-label="Громкость музыки"></div>
+  <p class="small-hint" id="music-hint">Свой трек играет только у тебя в браузере и не сохраняется после перезагрузки.</p>
 </div>
 
 <main>
@@ -507,17 +599,17 @@ h2{font-size:clamp(32px,4.6vw,52px);margin:12px 0}
   <div id="floating-candles" aria-hidden="true"></div>
   <div id="castle-silhouette" aria-hidden="true"></div>
   <div class="hero-content">
-    <p class="eyebrow entrance">Школа чародейства и волшебства</p>
-    <h1 id="hero-title" class="entrance"><span class="title-line">Распределяющая</span><span class="title-line">шляпа</span></h1>
-    <p class="hero-lead entrance">Старая шляпа помнит всех учеников Хогвартса — от основателей до тебя. Ответь на двадцать четыре вопроса, и она объявит твой факультет <em>перед всем Большим залом</em>.</p>
-    <div class="hero-actions entrance">
-      <button id="hero-start" class="button button-gold"><svg class="icon"><use href="#icon-hat"></use></svg>Начать распределение</button>
-      <a class="button button-outline" href="#houses"><svg class="icon"><use href="#icon-shield"></use></svg>О факультетах</a>
+    <p class="eyebrow entrance" style="--entrance-delay:.05s">Школа чародейства и волшебства</p>
+    <h1 id="hero-title" class="entrance" style="--entrance-delay:.18s"><span class="title-line">Распределяющая</span><span class="title-line">шляпа</span></h1>
+    <p class="hero-lead entrance" style="--entrance-delay:.34s">Старая шляпа помнит всех учеников Хогвартса — от основателей до тебя. Ответь на двадцать четыре вопроса, и она объявит твой факультет перед всем Большим залом.</p>
+    <div class="hero-actions entrance" style="--entrance-delay:.5s">
+      <button id="hero-start" class="button button-gold"><svg class="icon"><use href="#icon-hat"/></svg>Начать распределение</button>
+      <a class="button button-outline" href="#houses"><svg class="icon"><use href="#icon-shield"/></svg>О факультетах</a>
     </div>
-    <div class="hero-facts entrance">
-      <span class="fact-chip"><svg class="icon"><use href="#icon-quill"></use></svg>24 вопроса</span>
-      <span class="fact-chip"><svg class="icon"><use href="#icon-shield"></use></svg>4 факультета</span>
-      <span class="fact-chip"><svg class="icon"><use href="#icon-spark"></use></svg>около 6 минут</span>
+    <div class="hero-facts entrance" style="--entrance-delay:.66s">
+      <span class="fact-chip"><svg class="icon"><use href="#icon-quill"/></svg>24 вопроса</span>
+      <span class="fact-chip"><svg class="icon"><use href="#icon-shield"/></svg>4 факультета</span>
+      <span class="fact-chip"><svg class="icon"><use href="#icon-spark"/></svg>около 6 минут</span>
     </div>
   </div>
 </section>
@@ -529,9 +621,9 @@ h2{font-size:clamp(32px,4.6vw,52px);margin:12px 0}
     <h2 class="scroll-reveal" style="--entrance-delay:.08s">Как проходит распределение</h2>
     <p class="lead scroll-reveal" style="--entrance-delay:.14s">Шляпа заглядывает в голову каждому первокурснику. Садись на табурет, не ёрзай и отвечай честно.</p>
     <div class="steps-grid">
-      <div class="step-card scroll-reveal" style="--entrance-delay:.1s"><span class="step-number">ШАГ I</span><svg class="icon"><use href="#icon-hat"></use></svg><h3>Надень шляпу</h3><p>Двадцать четыре вопроса о привычках, выборах и реакциях — без правильных ответов.</p></div>
-      <div class="step-card scroll-reveal" style="--entrance-delay:.2s"><span class="step-number">ШАГ II</span><svg class="icon"><use href="#icon-scale"></use></svg><h3>Шляпа сомневается</h3><p>Если два дома идут вровень, она задаст два уточняющих вопроса именно про этот выбор.</p></div>
-      <div class="step-card scroll-reveal" style="--entrance-delay:.3s"><span class="step-number">ШАГ III</span><svg class="icon"><use href="#icon-shield"></use></svg><h3>Узнай свой дом</h3><p>Герб, девиз, уверенность шляпы, проценты по всем домам и досье выпускников.</p></div>
+      <div class="step-card scroll-reveal" style="--entrance-delay:.1s"><span class="step-number">ШАГ I</span><svg class="icon"><use href="#icon-hat"/></svg><h3>Надень шляпу</h3><p>Двадцать четыре вопроса о привычках, выборах и реакциях — без правильных ответов.</p></div>
+      <div class="step-card scroll-reveal" style="--entrance-delay:.2s"><span class="step-number">ШАГ II</span><svg class="icon"><use href="#icon-scale"/></svg><h3>Шляпа сомневается</h3><p>Если два дома идут вровень, она задаст два уточняющих вопроса именно про этот выбор.</p></div>
+      <div class="step-card scroll-reveal" style="--entrance-delay:.3s"><span class="step-number">ШАГ III</span><svg class="icon"><use href="#icon-shield"/></svg><h3>Узнай свой дом</h3><p>Герб, девиз, уверенность шляпы, проценты по всем домам и досье выпускников.</p></div>
     </div>
   </div>
 </section>
@@ -546,11 +638,12 @@ h2{font-size:clamp(32px,4.6vw,52px);margin:12px 0}
 Надень меня, честно себя не тая:
 я вижу насквозь — и отправлю домой.
 
-Гриффиндору — сердце, что бьётся как набат,
-Слизерину — волю, что точит гранит,
-Когтеврану — мысль, что летит в звёздный сад,
-Пуффендую — верность, что вечно хранит.</blockquote>
+<button class="house-word" data-house-word="g" style="--word-from:#f2705f;--word-to:#e9b64f;--word-glow:rgba(179,52,46,.55)">Гриффиндору</button> — сердце, что бьётся как набат,
+<button class="house-word" data-house-word="s" style="--word-from:#4fd39a;--word-to:#cfd8dd;--word-glow:rgba(30,138,90,.5)">Слизерину</button> — волю, что точит гранит,
+<button class="house-word" data-house-word="r" style="--word-from:#7aa2f7;--word-to:#d29a5b;--word-glow:rgba(59,98,196,.5)">Когтеврану</button> — мысль, что летит в звёздный сад,
+<button class="house-word" data-house-word="h" style="--word-from:#f6d488;--word-to:#e2a72e;--word-glow:rgba(226,167,46,.5)">Пуффендую</button> — верность, что вечно хранит.</blockquote>
     <cite class="scroll-reveal" style="--entrance-delay:.24s">— Распределяющая шляпа, нескромно о себе</cite>
+    <p class="song-hint scroll-reveal" style="--entrance-delay:.3s">нажми на название факультета — откроется его досье</p>
   </div>
 </section>
 
@@ -564,31 +657,31 @@ h2{font-size:clamp(32px,4.6vw,52px);margin:12px 0}
       <div id="quiz-intro">
         <div class="hat-large" id="intro-hat" aria-hidden="true"></div>
         <h3>Шляпа готова</h3>
-        <p>Она тысячу лет делает это и ни разу не ошиблась. Ну… почти ни разу.</p>
-        <button id="quiz-begin" class="button button-gold"><svg class="icon"><use href="#icon-hat"></use></svg>Надеть шляпу</button>
+        <p>Тысячу лет она распределяет первокурсников по факультетам и ещё ни разу не ошиблась. Ну… почти ни разу.</p>
+        <button id="quiz-begin" class="button button-gold"><svg class="icon"><use href="#icon-hat"/></svg>Надеть шляпу</button>
       </div>
-      <div id="question-body" hidden="">
+      <div id="question-body" hidden>
         <div class="quiz-header"><span id="question-counter">Вопрос 1 из 24</span><div class="progress-track"><div id="progress-fill"></div></div></div>
-        <div class="hat-whisper" id="hat-whisper"><svg class="icon"><use href="#icon-hat"></use></svg><span id="whisper-text">Хм-м-м…</span></div>
+        <div class="hat-whisper" id="hat-whisper"><svg class="icon"><use href="#icon-hat"/></svg><span id="whisper-text">Хм-м-м…</span></div>
         <p id="question-text" aria-live="polite"></p>
         <div id="answer-list" role="group" aria-label="Варианты ответа"></div>
         <div class="quiz-footer">
-          <button id="back-button" disabled=""><svg class="icon"><use href="#icon-left"></use></svg>Назад</button>
+          <button id="back-button"><svg class="icon"><use href="#icon-left"/></svg>Назад</button>
           <span class="keyboard-hint"><kbd>1</kbd>–<kbd>4</kbd> ответ, <kbd>←</kbd> назад</span>
         </div>
       </div>
-      <div id="quiz-finished" hidden="">
+      <div id="quiz-finished" hidden>
         <div class="hat-large" id="finished-hat" aria-hidden="true"></div>
         <h3 id="finished-title">Шляпа всё решила</h3>
         <p>Твой факультет объявлен. Результат — ниже.</p>
-        <button id="quiz-restart" class="button button-outline"><svg class="icon"><use href="#icon-redo"></use></svg>Пройти ещё раз</button>
+        <button id="quiz-restart" class="button button-outline"><svg class="icon"><use href="#icon-redo"/></svg>Пройти ещё раз</button>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ===== результат ===== -->
-<section id="result-section" hidden="">
+<section id="result-section" hidden>
   <div class="container">
     <p class="eyebrow">Шляпа объявляет на весь Большой зал</p>
     <div class="result-grid">
@@ -607,9 +700,9 @@ h2{font-size:clamp(32px,4.6vw,52px);margin:12px 0}
         <p class="bars-title">Из чего ты состоишь</p>
         <div id="result-bars"></div>
         <div class="result-actions">
-          <button id="download-card" class="button button-house"><svg class="icon"><use href="#icon-download"></use></svg>Скачать карточку</button>
-          <button id="copy-result" class="button button-outline"><svg class="icon"><use href="#icon-copy"></use></svg>Скопировать</button>
-          <button id="result-restart" class="button button-outline"><svg class="icon"><use href="#icon-redo"></use></svg>Заново</button>
+          <button id="download-card" class="button button-house"><svg class="icon"><use href="#icon-download"/></svg>Скачать карточку</button>
+          <button id="copy-result" class="button button-outline"><svg class="icon"><use href="#icon-copy"/></svg>Скопировать</button>
+          <button id="result-restart" class="button button-outline"><svg class="icon"><use href="#icon-redo"/></svg>Заново</button>
         </div>
       </div>
     </div>
@@ -630,65 +723,74 @@ h2{font-size:clamp(32px,4.6vw,52px);margin:12px 0}
 <footer class="site-footer">
   <div class="container">
     <div>
-      <div class="footer-brand"><svg class="icon"><use href="#icon-hat"></use></svg>Распределяющая шляпа</div>
+      <div class="footer-brand"><svg class="icon"><use href="#icon-hat"/></svg>Распределяющая шляпа</div>
       <p>Неофициальный фан-проект по вселенной Гарри Поттера.</p>
     </div>
     <div class="footer-links"><a href="#sorting">Тест</a><a href="#houses">Факультеты</a><a href="#hero">Наверх</a></div>
   </div>
 </footer>
 
+<!-- ===== надевание шляпы ===== -->
+<div id="hat-drop" hidden aria-hidden="true">
+  <div class="hat-drop-veil"></div>
+  <div class="hat-drop-hat" id="hat-drop-hat"></div>
+  <p class="hat-drop-phrase">Шляпа опускается на голову…</p>
+  <p class="hat-drop-skip">нажми или Esc — пропустить</p>
+</div>
+
 <!-- ===== церемония ===== -->
-<div id="ceremony" hidden="" role="alertdialog" aria-label="Шляпа принимает решение">
+<div id="ceremony" hidden role="alertdialog" aria-label="Шляпа принимает решение">
+  <div class="ceremony-rays" aria-hidden="true"></div>
   <div class="ceremony-hat" id="ceremony-hat" aria-hidden="true"></div>
   <p id="ceremony-phrase" aria-live="assertive"></p>
   <p class="ceremony-skip">нажми или Esc — пропустить</p>
 </div>
 
 <!-- ===== досье факультета ===== -->
-<div id="house-dossier" class="" hidden="">
+<div id="house-dossier" hidden>
   <div class="drawer-scrim" id="dossier-scrim"></div>
   <aside class="drawer-body" id="dossier-body" role="dialog" aria-modal="true" aria-label="Досье факультета">
-    <button class="drawer-close" id="dossier-close" aria-label="Закрыть"><svg class="icon"><use href="#icon-close"></use></svg></button>
+    <button class="drawer-close" id="dossier-close" aria-label="Закрыть"><svg class="icon"><use href="#icon-close"/></svg></button>
     <div id="dossier-content"></div>
   </aside>
 </div>
 
 <!-- ===== мастерская ===== -->
-<div id="workshop" class="" hidden="">
+<div id="workshop" hidden>
   <div class="drawer-scrim" id="workshop-scrim"></div>
   <aside class="drawer-body" role="dialog" aria-modal="true" aria-label="Мастерская">
-    <button class="drawer-close" id="workshop-close" aria-label="Закрыть"><svg class="icon"><use href="#icon-close"></use></svg></button>
-    <div class="panel-title" style="font-size:22px"><svg class="icon"><use href="#icon-edit"></use></svg>Мастерская</div>
-    <div id="storage-warning" class="storage-warning" hidden=""></div>
-    <p class="small-hint" style="margin:0 0 12px">Загрузи гербы, портреты и музыку. Хранится в IndexedDB этого браузера — объём в сотни мегабайт, а не пять. Потом «Скачать набор»: получишь архив с папкой <b style="color:var(--gold-light)">assets</b> и готовым <b style="color:var(--gold-light)">index.html</b>.</p>
+    <button class="drawer-close" id="workshop-close" aria-label="Закрыть"><svg class="icon"><use href="#icon-close"/></svg></button>
+    <div class="panel-title" style="font-size:22px"><svg class="icon"><use href="#icon-edit"/></svg>Мастерская</div>
+    <div id="storage-warning" class="storage-warning" hidden></div>
+    <p class="small-hint" style="margin:0 0 12px">Загрузи гербы, портреты и музыку. Хранится в IndexedDB этого браузера. Потом «Скачать набор»: получишь архив с папкой <b style="color:var(--gold-light)">assets</b> и готовым <b style="color:var(--gold-light)">index.html</b>.</p>
     <div class="readiness-bar"><i id="readiness-fill"></i></div>
     <div class="counter-row"><span>Гербы</span><b><span id="count-crests">0</span>/4</b></div>
     <div class="counter-row"><span>Портреты</span><b><span id="count-portraits">0</span>/18</b></div>
     <div class="counter-row"><span>Музыка</span><b id="count-music">нет</b></div>
     <div class="counter-row"><span>Занято</span><b id="storage-size">0 КБ</b></div>
     <div class="workshop-actions">
-      <button id="export-bundle" class="button button-green small"><svg class="icon"><use href="#icon-box"></use></svg>Скачать набор</button>
-      <button id="clear-workshop" class="button button-outline small"><svg class="icon"><use href="#icon-trash"></use></svg>Очистить</button>
+      <button id="export-bundle" class="button button-green small"><svg class="icon"><use href="#icon-box"/></svg>Скачать набор</button>
+      <button id="clear-workshop" class="button button-outline small"><svg class="icon"><use href="#icon-trash"/></svg>Очистить</button>
     </div>
     <div class="sub-heading">Гербы</div><div id="crest-slots"></div>
     <div class="sub-heading">Портреты</div><div id="portrait-slots"></div>
     <div class="sub-heading">Музыка</div><div id="music-slot"></div>
     <div class="sub-heading">Структура репозитория</div><div class="folder-tree" id="folder-tree"></div>
-    <p class="small-hint">Имена файлов маленькими буквами, латиницей. Регистр важен: Harry.PNG не найдётся. Класть всё не обязательно — чего нет, страница нарисует сама.</p>
-    <input id="slot-file-input" type="file" accept="image/*" hidden="">
-    <input id="workshop-audio-input" type="file" accept="audio/*" hidden="">
+    <p class="small-hint">Имена файлов маленькими буквами, латиницей. Регистр важен: Harry.PNG не найдётся. Класть всё не обязательно — где файла нет, там будет плашка с инициалами.</p>
+    <input id="slot-file-input" type="file" accept="image/*" hidden>
+    <input id="workshop-audio-input" type="file" accept="audio/*" hidden>
   </aside>
 </div>
 
 <!-- ===== карточка персонажа ===== -->
-<div id="character-card" role="dialog" aria-label="Досье выпускника" class="" hidden="">
-  <button id="character-close" aria-label="Закрыть"><svg class="icon" style="width:15px;height:15px"><use href="#icon-close"></use></svg></button>
+<div id="character-card" hidden role="dialog" aria-label="Досье выпускника">
+  <button id="character-close" aria-label="Закрыть"><svg class="icon" style="width:15px;height:15px"><use href="#icon-close"/></svg></button>
   <div class="character-head">
     <div class="character-portrait" id="character-portrait"></div>
     <div>
-      <div class="character-house" id="character-house">Слизерин</div>
-      <h4 id="character-name">Северус Снегг</h4>
-      <p id="character-role">Декан Слизерина · зельеварение</p>
+      <div class="character-house" id="character-house"></div>
+      <h4 id="character-name"></h4>
+      <p id="character-role"></p>
     </div>
   </div>
   <div class="character-traits" id="character-traits"></div>
@@ -696,37 +798,37 @@ h2{font-size:clamp(32px,4.6vw,52px);margin:12px 0}
   <div id="character-bio"></div>
 </div>
 
-<!-- ===== редактор изображения ===== -->
-<div id="image-editor" role="dialog" aria-modal="true" aria-label="Редактор изображения" hidden="">
+<!-- ===== редактор ===== -->
+<div id="image-editor" hidden role="dialog" aria-modal="true" aria-label="Редактор изображения">
   <div class="editor-top">
-    <span class="editor-title"><svg class="icon"><use href="#icon-edit"></use></svg><span id="editor-title">Редактор</span></span>
+    <span class="editor-title"><svg class="icon"><use href="#icon-edit"/></svg><span id="editor-title">Редактор</span></span>
     <span class="checker-note">шашечка = прозрачность</span>
-    <button id="editor-close" class="mini-button" style="width:38px;height:38px" aria-label="Закрыть"><svg class="icon"><use href="#icon-close"></use></svg></button>
+    <button id="editor-close" class="mini-button" style="width:38px;height:38px" aria-label="Закрыть"><svg class="icon"><use href="#icon-close"/></svg></button>
   </div>
   <div class="editor-layout">
     <div class="editor-stage" id="editor-stage">
-      <div class="canvas-frame"><canvas id="editor-canvas" class=""></canvas></div>
+      <div class="canvas-frame"><canvas id="editor-canvas"></canvas></div>
       <p class="stage-hint">Колесо — масштаб, тяни — сдвиг, два пальца — щипок, Ctrl+Z — отменить. «Фон» убирает цвет по клику.</p>
     </div>
     <div class="editor-controls">
       <div class="control-group">
         <div class="control-label">Инструмент</div>
         <div class="control-row">
-          <button class="control-button active" data-tool="move"><svg class="icon"><use href="#icon-move"></use></svg>Сдвиг</button>
-          <button class="control-button" data-tool="pick"><svg class="icon"><use href="#icon-wand"></use></svg>Фон</button>
-          <button class="control-button" data-tool="erase"><svg class="icon"><use href="#icon-eraser"></use></svg>Ластик</button>
-          <button class="control-button" data-tool="restore"><svg class="icon"><use href="#icon-redo"></use></svg>Вернуть</button>
+          <button class="control-button active" data-tool="move"><svg class="icon"><use href="#icon-move"/></svg>Сдвиг</button>
+          <button class="control-button" data-tool="pick"><svg class="icon"><use href="#icon-wand"/></svg>Фон</button>
+          <button class="control-button" data-tool="erase"><svg class="icon"><use href="#icon-eraser"/></svg>Ластик</button>
+          <button class="control-button" data-tool="restore"><svg class="icon"><use href="#icon-redo"/></svg>Вернуть</button>
         </div>
         <label class="checkbox-row"><input type="checkbox" id="remove-globally">Убирать цвет по всей картинке</label>
       </div>
       <div class="control-group">
         <div class="control-label">Удаление фона <b>допуск <span id="tolerance-value">22</span></b></div>
         <input class="slider" type="range" id="tolerance" min="1" max="120" value="22" aria-label="Допуск цвета">
-        <div class="control-row" style="margin-top:9px"><span class="color-swatch" id="picked-color" style="background: rgb(255, 255, 255);"></span><button class="control-button" id="remove-white"><svg class="icon"><use href="#icon-wand"></use></svg>Убрать белый</button></div>
+        <div class="control-row" style="margin-top:9px"><span class="color-swatch" id="picked-color"></span><button class="control-button" id="remove-white"><svg class="icon"><use href="#icon-wand"/></svg>Убрать белый</button></div>
         <div class="control-row" style="margin-top:6px"><button class="control-button full" id="feather-edges">Смягчить край</button></div>
       </div>
-      <div class="control-group" id="brush-group" style="opacity: 0.55;">
-        <div class="control-label">Кисть <b><span id="brush-value">4</span> px</b></div>
+      <div class="control-group" id="brush-group">
+        <div class="control-label">Кисть <b><span id="brush-value">28</span> px</b></div>
         <input class="slider" type="range" id="brush-size" min="4" max="160" value="28" aria-label="Размер кисти">
       </div>
       <div class="control-group">
@@ -737,18 +839,18 @@ h2{font-size:clamp(32px,4.6vw,52px);margin:12px 0}
           <option value="square">Квадрат</option>
           <option value="portrait">Портрет 5:6</option>
         </select>
-        <div class="control-label" style="margin:11px 0 5px">Масштаб <b><span id="zoom-value">96</span>%</b></div>
+        <div class="control-label" style="margin:11px 0 5px">Масштаб <b><span id="zoom-value">100</span>%</b></div>
         <input class="slider" type="range" id="zoom" min="20" max="400" value="100" aria-label="Масштаб">
         <div class="control-label" style="margin:11px 0 5px">Поворот <b><span id="rotation-value">0</span>°</b></div>
         <input class="slider" type="range" id="rotation" min="-180" max="180" value="0" aria-label="Поворот">
         <div class="control-row" style="margin-top:9px">
-          <button class="control-button" id="rotate-left"><svg class="icon"><use href="#icon-rotate"></use></svg>−90</button>
+          <button class="control-button" id="rotate-left"><svg class="icon"><use href="#icon-rotate"/></svg>−90</button>
           <button class="control-button" id="rotate-right">+90</button>
-          <button class="control-button" id="flip-horizontal"><svg class="icon"><use href="#icon-flip"></use></svg>Гор.</button>
+          <button class="control-button" id="flip-horizontal"><svg class="icon"><use href="#icon-flip"/></svg>Гор.</button>
           <button class="control-button" id="flip-vertical">Верт.</button>
         </div>
         <div class="control-row" style="margin-top:6px">
-          <button class="control-button" id="fill-frame"><svg class="icon"><use href="#icon-crop"></use></svg>Заполнить</button>
+          <button class="control-button" id="fill-frame"><svg class="icon"><use href="#icon-crop"/></svg>Заполнить</button>
           <button class="control-button" id="trim-to-object">По объекту</button>
           <button class="control-button" id="fit-frame">Вписать</button>
         </div>
@@ -765,31 +867,31 @@ h2{font-size:clamp(32px,4.6vw,52px);margin:12px 0}
       <div class="control-group">
         <div class="control-label">История и файл</div>
         <div class="control-row">
-          <button class="control-button" id="undo" disabled=""><svg class="icon"><use href="#icon-undo"></use></svg>Отменить</button>
-          <button class="control-button" id="redo" disabled=""><svg class="icon"><use href="#icon-redo"></use></svg>Вернуть</button>
+          <button class="control-button" id="undo" disabled><svg class="icon"><use href="#icon-undo"/></svg>Отменить</button>
+          <button class="control-button" id="redo" disabled><svg class="icon"><use href="#icon-redo"/></svg>Вернуть</button>
         </div>
         <div class="control-row" style="margin-top:6px">
-          <button class="control-button" id="show-original"><svg class="icon"><use href="#icon-eye"></use></svg>Исходник</button>
+          <button class="control-button" id="show-original"><svg class="icon"><use href="#icon-eye"/></svg>Исходник</button>
           <button class="control-button" id="reset-all">Сброс</button>
         </div>
-        <div class="control-row" style="margin-top:6px"><button class="control-button full" id="replace-file"><svg class="icon"><use href="#icon-upload"></use></svg>Другой файл</button></div>
-        <input id="replace-file-input" type="file" accept="image/*" hidden="">
+        <div class="control-row" style="margin-top:6px"><button class="control-button full" id="replace-file"><svg class="icon"><use href="#icon-upload"/></svg>Другой файл</button></div>
+        <input id="replace-file-input" type="file" accept="image/*" hidden>
       </div>
       <div class="editor-footer">
         <button class="button button-outline" id="editor-cancel">Отмена</button>
-        <button class="button button-gold" id="editor-apply"><svg class="icon"><use href="#icon-check"></use></svg>Готово</button>
+        <button class="button button-gold" id="editor-apply"><svg class="icon"><use href="#icon-check"/></svg>Готово</button>
       </div>
     </div>
   </div>
 </div>
 
-<div id="toast" role="status" class=""><svg class="icon"><use id="toast-icon" href="#icon-check"></use></svg><span id="toast-text"></span></div>
+<div id="toast" role="status"><svg class="icon"><use id="toast-icon" href="#icon-check"/></svg><span id="toast-text"></span></div>
 <noscript><p style="text-align:center;padding:20px">Для церемонии распределения нужен включённый JavaScript.</p></noscript>
 
 <script>
 "use strict";
 /* ==========================================================================
-   1. ОКРУЖЕНИЕ И МЕЛКИЕ ПОМОЩНИКИ
+   1. ОКРУЖЕНИЕ И ПОМОЩНИКИ
    ========================================================================== */
 const select = (selector) => document.querySelector(selector);
 const selectAll = (selector) => Array.from(document.querySelectorAll(selector));
@@ -800,7 +902,6 @@ const IS_LOW_POWER = !HAS_FINE_POINTER || innerWidth <= 760;
 const PREFERS_REDUCED_MOTION = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const isNarrowScreen = () => innerWidth <= 760;
 
-/** Блокирует прокрутку страницы, пока открыт любой полноэкранный слой. */
 function updateScrollLock() {
   const anyOpen = !select("#image-editor").hidden || !select("#house-dossier").hidden
     || !select("#workshop").hidden || !select("#ceremony").hidden;
@@ -817,14 +918,6 @@ function showToast(message, iconId) {
   toastTimer = setTimeout(() => toast.classList.remove("shown"), 2600);
 }
 
-/** Умножает яркость hex-цвета на коэффициент (для теней и градиентов). */
-function scaleBrightness(hex, factor) {
-  const value = parseInt(hex.slice(1), 16);
-  const r = Math.round(((value >> 16) & 255) * factor);
-  const g = Math.round(((value >> 8) & 255) * factor);
-  const b = Math.round((value & 255) * factor);
-  return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
-}
 function hexToRgba(hex, alpha) {
   const value = parseInt(hex.slice(1), 16);
   return `rgba(${(value >> 16) & 255},${(value >> 8) & 255},${value & 255},${alpha})`;
@@ -836,9 +929,9 @@ function formatBytes(bytes) {
 }
 
 /**
- * Подгоняет кегль заголовка так, чтобы самая длинная строка влезала в блок.
- * Нужно потому, что заголовок залит градиентом через background-clip:text —
- * вылезающая за блок буква не просто обрезается, а становится невидимой.
+ * Подгоняет кегль заголовка под ширину блока. Заголовок залит градиентом
+ * через background-clip:text, поэтому вылезающая буква не обрезается,
+ * а становится невидимой — размер надо гарантированно вписывать.
  */
 const measureRange = document.createRange();
 function fitHeadingToWidth(element, minFontSize) {
@@ -875,37 +968,68 @@ function fitAllHeadings() {
 }
 
 /* ==========================================================================
-   2. ДАННЫЕ ФАКУЛЬТЕТОВ И РИСОВАННЫЕ ГЕРБЫ
+   2. ИСКРЫ — разовый салют из частиц
    ========================================================================== */
-const SHIELD_OUTER = "M110 12 L198 40 V116 C198 170 162 204 110 224 C58 204 22 170 22 116 V40 Z";
-const SHIELD_INNER = "M110 22 L188 47 V115 C188 163 156 193 110 212 C64 193 32 163 32 115 V47 Z";
-const RIBBON = {
-  left: "M16 232 L36 226 L36 254 L16 260 L24 246 Z",
-  right: "M204 232 L184 226 L184 254 L204 260 L196 246 Z",
-  band: "M32 224 C72 217 148 217 188 224 L188 252 C148 259 72 259 32 252 Z"
-};
-const SNAKE_SEGMENTS = [
-  "M128 80 C104 86 92 98 96 112 C100 126 122 130 134 140",
-  "M134 140 C146 150 142 164 126 170 C108 176 88 172 80 160",
-  "M80 160 C74 152 76 142 84 138 C90 135 96 139 95 145"
-];
-const EAGLE_WING_OUTER = "M98 98 C82 86 60 82 38 88 C43 94 50 97 57 98 C50 101 45 106 43 112 C51 112 58 109 64 105 C62 111 63 118 67 124 C73 119 77 113 79 107 C82 113 87 117 93 119 C94 111 95 104 98 98 Z";
-const EAGLE_WING_INNER = "M98 104 C86 98 72 96 58 100 C64 104 70 106 76 106 C72 110 70 115 71 120 C77 117 81 112 83 107 C86 112 90 115 95 116 Z";
+let sparkCanvas = null;
+function spawnSparks(centerX, centerY, colors, count) {
+  if (PREFERS_REDUCED_MOTION) return;
+  if (sparkCanvas) { sparkCanvas.remove(); sparkCanvas = null; }
+  const canvas = document.createElement("canvas");
+  canvas.style.cssText = "position:fixed;inset:0;z-index:97;pointer-events:none";
+  const pixelRatio = Math.min(devicePixelRatio || 1, 1.5);
+  canvas.width = innerWidth * pixelRatio;
+  canvas.height = innerHeight * pixelRatio;
+  canvas.style.width = innerWidth + "px";
+  canvas.style.height = innerHeight + "px";
+  document.body.appendChild(canvas);
+  sparkCanvas = canvas;
+  const context = canvas.getContext("2d");
+  context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
 
-/** Строит путь звезды с n лучами — используется для гривы льва и звёзд Когтеврана. */
-function starPath(cx, cy, outerRadius, innerRadius, points, angleOffset) {
-  let path = "";
-  for (let i = 0; i < points * 2; i++) {
-    const angle = Math.PI * i / points - Math.PI / 2 + (angleOffset || 0);
-    const radius = i % 2 ? innerRadius : outerRadius;
-    path += (i ? "L" : "M") + (cx + Math.cos(angle) * radius).toFixed(1) + " " + (cy + Math.sin(angle) * radius).toFixed(1) + " ";
+  const total = count || (IS_LOW_POWER ? 34 : 78);
+  const particles = [];
+  for (let i = 0; i < total; i++) {
+    const angle = Math.random() * 6.283;
+    const speed = 2 + Math.random() * 6.5;
+    particles.push({
+      x: centerX, y: centerY,
+      vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 2.2,
+      life: 1, decay: .011 + Math.random() * .014,
+      radius: 1.4 + Math.random() * 2.6,
+      color: colors[i % colors.length], star: Math.random() < .28
+    });
   }
-  return path + "Z";
+  let frameId = 0;
+  const step = () => {
+    context.clearRect(0, 0, innerWidth, innerHeight);
+    let alive = false;
+    for (const particle of particles) {
+      if (particle.life <= 0) continue;
+      alive = true;
+      particle.x += particle.vx; particle.y += particle.vy;
+      particle.vy += .12; particle.vx *= .985; particle.life -= particle.decay;
+      context.globalAlpha = Math.max(0, particle.life);
+      context.fillStyle = particle.color;
+      if (particle.star) {
+        context.fillRect(particle.x - particle.radius * 2, particle.y - .7, particle.radius * 4, 1.4);
+        context.fillRect(particle.x - .7, particle.y - particle.radius * 2, 1.4, particle.radius * 4);
+      } else {
+        context.beginPath(); context.arc(particle.x, particle.y, particle.radius, 0, 6.283); context.fill();
+      }
+    }
+    context.globalAlpha = 1;
+    if (alive) frameId = requestAnimationFrame(step);
+    else { cancelAnimationFrame(frameId); canvas.remove(); if (sparkCanvas === canvas) sparkCanvas = null; }
+  };
+  frameId = requestAnimationFrame(step);
 }
 
+/* ==========================================================================
+   3. ФАКУЛЬТЕТЫ
+   ========================================================================== */
 const HOUSES = {
   g: {
-    name: "Гриффиндор", latin: "Gryffindor", founder: "Годрик Гриффиндор",
+    name: "Гриффиндор", latin: "Gryffindor", founder: "Годрик Гриффиндор", initial: "Г",
     animal: "Лев", element: "Огонь", colors: "Алый и золотой", ghost: "Почти Безголовый Ник",
     commonRoom: "Башня Гриффиндора, седьмой этаж — вход за портретом Толстой Леди.",
     traits: ["Храбрость", "Отвага", "Благородство", "Решительность"],
@@ -914,27 +1038,10 @@ const HOUSES = {
     description: "Гриффиндор — дом тех, кто первым делает шаг, когда остальные отступают. Здесь ценят не отсутствие страха, а решение действовать вопреки ему.",
     lore: "Пароль меняется каждую неделю, и опоздавшие ночуют на лестницах — что, по мнению гриффиндорцев, только закаляет характер.",
     primary: "#b3342e", accent: "#e9b64f", field: ["#a03028", "#5f1712"],
-    buttonFrom: "#c23a32", buttonTo: "#7e211b", buttonInk: "#fff6e0",
-    pattern: [
-      { rect: [32, 22, 26, 200], fill: "#c9882e", opacity: .9 },
-      { rect: [84, 22, 26, 200], fill: "#c9882e", opacity: .9 },
-      { rect: [136, 22, 26, 200], fill: "#c9882e", opacity: .9 }
-    ],
-    layers: [
-      { path: starPath(110, 116, 64, 46, 18, 0), fill: "#c9882e", stroke: "#5f1712", width: 2 },
-      { path: starPath(110, 116, 52, 40, 18, Math.PI / 18), fill: "#e9b64f" },
-      { path: "M110 78 C132 78 146 94 146 116 C146 138 130 152 110 152 C90 152 74 138 74 116 C74 94 88 78 110 78 Z", fill: "#f4d488", stroke: "#5f1712", width: 2 },
-      { circle: [84, 82, 9], fill: "#c9882e", stroke: "#5f1712", width: 2 },
-      { circle: [136, 82, 9], fill: "#c9882e", stroke: "#5f1712", width: 2 },
-      { path: "M92 104 L104 100 M128 104 L116 100", stroke: "#5f1712", width: 3 },
-      { path: "M94 110 q7 -6 14 0 q-7 5 -14 0 Z M112 110 q7 -6 14 0 q-7 5 -14 0 Z", fill: "#5f1712" },
-      { path: "M102 124 h16 l-8 11 Z", fill: "#5f1712" },
-      { path: "M110 135 v7 M110 142 q-8 8 -17 3 M110 142 q8 8 17 3", stroke: "#5f1712", width: 2.5 },
-      { path: "M101 146 l3 6 l3 -6 Z M113 146 l3 6 l3 -6 Z", fill: "#fff6e0", stroke: "#5f1712", width: 1.2 }
-    ]
+    buttonFrom: "#c23a32", buttonTo: "#7e211b", buttonInk: "#fff6e0"
   },
   s: {
-    name: "Слизерин", latin: "Slytherin", founder: "Салазар Слизерин",
+    name: "Слизерин", latin: "Slytherin", founder: "Салазар Слизерин", initial: "С",
     animal: "Змея", element: "Вода", colors: "Зелёный и серебряный", ghost: "Кровавый Барон",
     commonRoom: "Подземелья под Чёрным озером — вход в каменную стену, пароль меняется каждые две недели.",
     traits: ["Хитрость", "Амбициозность", "Находчивость", "Целеустремлённость"],
@@ -943,55 +1050,22 @@ const HOUSES = {
     description: "Слизерин собирает тех, кто видит в мире не препятствия, а лестницы. Здесь уважают холодную голову и умение доводить задуманное до конца.",
     lore: "В окнах гостиной порой проплывает тень гигантского кальмара, и слизеринцы утверждают, что это лучший вид из всех четырёх башен.",
     primary: "#1e8a5a", accent: "#cfd8dd", field: ["#1c6b46", "#0d3a26"],
-    buttonFrom: "#1b7a4e", buttonTo: "#0e4a30", buttonInk: "#fff6e0",
-    pattern: [
-      { path: "M32 70 Q70 60 110 70 T188 70", stroke: "#17573b", width: 6, opacity: .5 },
-      { path: "M32 110 Q70 100 110 110 T188 110", stroke: "#17573b", width: 6, opacity: .5 },
-      { path: "M32 150 Q70 140 110 150 T188 150", stroke: "#17573b", width: 6, opacity: .5 }
-    ],
-    layers: [
-      { path: SNAKE_SEGMENTS[0], stroke: "#0b2a1c", width: 20 },
-      { path: SNAKE_SEGMENTS[1], stroke: "#0b2a1c", width: 16 },
-      { path: SNAKE_SEGMENTS[2], stroke: "#0b2a1c", width: 11 },
-      { path: SNAKE_SEGMENTS[0], stroke: "#cfd8dd", width: 16 },
-      { path: SNAKE_SEGMENTS[1], stroke: "#cfd8dd", width: 12 },
-      { path: SNAKE_SEGMENTS[2], stroke: "#cfd8dd", width: 7 },
-      { path: SNAKE_SEGMENTS[0], stroke: "#0b2a1c", width: 2, opacity: .35, dash: "2 9" },
-      { path: "M128 72 C138 66 152 68 156 76 C159 83 152 90 141 90 L127 87 C122 82 123 76 128 72 Z", fill: "#cfd8dd", stroke: "#0b2a1c", width: 2 },
-      { circle: [143, 78, 2.6], fill: "#0b2a1c" },
-      { path: "M156 78 l13 -4 M156 78 l12 6", stroke: "#c4453c", width: 2.2 }
-    ]
+    buttonFrom: "#1b7a4e", buttonTo: "#0e4a30", buttonInk: "#fff6e0"
   },
   r: {
-    name: "Когтевран", latin: "Ravenclaw", founder: "Кандида Когтевран",
+    name: "Когтевран", latin: "Ravenclaw", founder: "Кандида Когтевран", initial: "К",
     animal: "Орёл", element: "Воздух", colors: "Синий и бронзовый", ghost: "Серая Дама",
     commonRoom: "Башня Когтеврана — дверь открывается только тому, кто разгадает загадку.",
     traits: ["Мудрость", "Любознательность", "Творчество", "Проницательность"],
     alumni: ["Полумна Лавгуд", "Филиус Флитвик", "Гаррик Олливандер", "Чжоу Чанг"],
     motto: "Мудрость растёт, когда ею делятся.",
-    description: "Когтевран — дом для тех, кому вопрос дороже ответа, а ответ дороже славы. Здесь спорят с книгами и верят, что мудрость растёт, когда им делишься.",
+    description: "Когтевран — дом для тех, кому вопрос дороже ответа, а ответ дороже славы. Здесь спорят с книгами и верят, что мудрость растёт, когда ею делишься.",
     lore: "Бронзовый орёл-молоток задаёт загадку, и пока она не решена, дверь молчит. Нерешённые задачи обсуждают до рассвета.",
     primary: "#3b62c4", accent: "#d29a5b", field: ["#2f4f9e", "#1a2c5e"],
-    buttonFrom: "#3457ad", buttonTo: "#24408a", buttonInk: "#fff6e0",
-    pattern: [
-      { path: starPath(52, 62, 7, 2.5, 4, 0), fill: "#d29a5b", opacity: .5 },
-      { path: starPath(168, 62, 7, 2.5, 4, 0), fill: "#d29a5b", opacity: .5 },
-      { path: starPath(46, 150, 6, 2, 4, 0), fill: "#d29a5b", opacity: .45 },
-      { path: starPath(174, 150, 6, 2, 4, 0), fill: "#d29a5b", opacity: .45 }
-    ],
-    layers: [
-      { path: EAGLE_WING_OUTER, fill: "#d29a5b", stroke: "#14213f", width: 2, mirror: true },
-      { path: EAGLE_WING_INNER, fill: "#e8bd85", opacity: .9, mirror: true },
-      { path: "M96 146 L92 170 L100 163 L104 174 L110 165 L116 174 L120 163 L128 170 L124 146 Z", fill: "#d29a5b", stroke: "#14213f", width: 2 },
-      { path: "M110 92 C122 92 130 102 130 116 C130 132 122 142 110 146 C98 142 90 132 90 116 C90 102 98 92 110 92 Z", fill: "#e8bd85", stroke: "#14213f", width: 2 },
-      { path: "M100 108 l10 6 l10 -6 M100 118 l10 6 l10 -6", stroke: "#14213f", width: 1.8, opacity: .6 },
-      { circle: [110, 78, 11], fill: "#e8bd85", stroke: "#14213f", width: 2 },
-      { path: "M119 74 l15 4 l-14 7 Z", fill: "#e8b34b", stroke: "#14213f", width: 1.5 },
-      { circle: [112, 76, 2.2], fill: "#14213f" }
-    ]
+    buttonFrom: "#3457ad", buttonTo: "#24408a", buttonInk: "#fff6e0"
   },
   h: {
-    name: "Пуффендуй", latin: "Hufflepuff", founder: "Пенелопа Пуффендуй",
+    name: "Пуффендуй", latin: "Hufflepuff", founder: "Пенелопа Пуффендуй", initial: "П",
     animal: "Барсук", element: "Земля", colors: "Жёлтый и чёрный", ghost: "Толстый Монах",
     commonRoom: "Подземелье рядом с кухней — постучи по правильной бочке в ритме имени «Пенелопа».",
     traits: ["Верность", "Трудолюбие", "Честность", "Терпение"],
@@ -1000,210 +1074,42 @@ const HOUSES = {
     description: "Пуффендуй — дом тех, кто остаётся, когда все ушли. Здесь верят в честную работу, тёплый хлеб и людей, которые не предадут.",
     lore: "Постучи по нужной бочке — и попадёшь в самую уютную комнату Хогвартса, пахнущую свежей выпечкой и землёй после дождя.",
     primary: "#e2a72e", accent: "#f6d488", field: ["#d9a12e", "#9c701a"],
-    buttonFrom: "#f2c14e", buttonTo: "#d99b26", buttonInk: "#241a08",
-    pattern: [
-      { rect: [32, 22, 156, 26], fill: "#17120e", opacity: .88 },
-      { circle: [70, 35, 4], fill: "#f6d488" },
-      { circle: [110, 35, 4], fill: "#f6d488" },
-      { circle: [150, 35, 4], fill: "#f6d488" }
-    ],
-    layers: [
-      { path: "M94 146 h7 v12 h-7 Z M116 146 h7 v12 h-7 Z", fill: "#4a3f33" },
-      { path: "M52 128 C54 112 66 102 84 100 C104 96 128 98 142 106 C154 112 160 122 158 132 C157 140 150 146 142 148 L138 158 L130 158 L128 148 C112 152 96 152 84 148 L82 158 L74 158 L72 146 C62 144 54 138 52 128 Z", fill: "#2e2620", stroke: "#17120e", width: 2 },
-      { path: "M58 112 C46 108 36 112 27 121 C25 124 25 127 28 129 C36 134 47 136 58 133 Z", fill: "#f1e6cf", stroke: "#17120e", width: 2 },
-      { path: "M32 119 C41 113 50 111 59 111 L59 122 C50 122 42 124 35 127 Z", fill: "#17120e" },
-      { circle: [57, 106, 5], fill: "#17120e", stroke: "#f1e6cf", width: 1.5 },
-      { circle: [45, 118, 1.6], fill: "#f1e6cf" },
-      { circle: [27, 124, 3], fill: "#17120e" }
-    ]
+    buttonFrom: "#f2c14e", buttonTo: "#d99b26", buttonInk: "#241a08"
   }
 };
 const HOUSE_KEYS = ["g", "s", "r", "h"];
-/** Ключ пары домов для уточняющих вопросов — порядок как в HOUSE_KEYS. */
 function tieKey(a, b) {
   return [a, b].sort((x, y) => HOUSE_KEYS.indexOf(x) - HOUSE_KEYS.indexOf(y)).join("");
 }
 
-let svgUniqueId = 0;
-function layerToSvgMarkup(layer) {
-  const attrs =
-    (layer.fill ? ` fill="${layer.fill}"` : ' fill="none"') +
-    (layer.stroke ? ` stroke="${layer.stroke}" stroke-width="${layer.width || 2}" stroke-linecap="round" stroke-linejoin="round"` : "") +
-    (layer.opacity ? ` opacity="${layer.opacity}"` : "") +
-    (layer.dash ? ` stroke-dasharray="${layer.dash}"` : "");
-  let markup;
-  if (layer.rect) markup = `<rect x="${layer.rect[0]}" y="${layer.rect[1]}" width="${layer.rect[2]}" height="${layer.rect[3]}"${attrs}/>`;
-  else if (layer.circle) markup = `<circle cx="${layer.circle[0]}" cy="${layer.circle[1]}" r="${layer.circle[2]}"${attrs}/>`;
-  else markup = `<path d="${layer.path}"${attrs}/>`;
-  if (layer.mirror) markup += `<g transform="translate(220 0) scale(-1 1)">${markup}</g>`;
-  return markup;
-}
-
-/** Рисованный герб — запасной вариант, если своего файла нет. */
-function drawCrestSvg(houseKey, size) {
-  const house = HOUSES[houseKey];
-  const id = ++svgUniqueId;
-  return `<svg viewBox="0 0 220 272" width="${size}" role="img" aria-label="Герб: ${house.name}">
-<defs>
-<linearGradient id="metal${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${house.accent}"/><stop offset="1" stop-color="${scaleBrightness(house.accent, .55)}"/></linearGradient>
-<linearGradient id="field${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${house.field[0]}"/><stop offset="1" stop-color="${house.field[1]}"/></linearGradient>
-<clipPath id="clip${id}"><path d="${SHIELD_INNER}"/></clipPath>
-</defs>
-<path d="${SHIELD_OUTER}" fill="url(#metal${id})" stroke="#1a1208" stroke-width="2"/>
-<path d="${SHIELD_INNER}" fill="url(#field${id})"/>
-<g clip-path="url(#clip${id})">${house.pattern.map(layerToSvgMarkup).join("")}</g>
-${house.layers.map(layerToSvgMarkup).join("")}
-<path d="${SHIELD_INNER}" fill="none" stroke="${house.accent}" stroke-width="2" opacity=".8"/>
-<path d="${RIBBON.left}" fill="${house.field[1]}" stroke="${house.accent}" stroke-width="1.5"/>
-<path d="${RIBBON.right}" fill="${house.field[1]}" stroke="${house.accent}" stroke-width="1.5"/>
-<path d="${RIBBON.band}" fill="${house.field[1]}" stroke="${house.accent}" stroke-width="1.5"/>
-<text x="110" y="244" text-anchor="middle" font-family="Cormorant SC,Georgia,serif" font-weight="700" font-size="16" letter-spacing="2" fill="${house.accent}">${house.name.toUpperCase()}</text>
-</svg>`;
-}
-
 /* ==========================================================================
-   3. ПЕРСОНАЖИ И РИСОВАННЫЕ ПОРТРЕТЫ
+   4. ПЕРСОНАЖИ
    ========================================================================== */
-const HAIR_BACK = {
-  cap: "M62 106 C58 64 76 46 100 46 C124 46 142 64 138 106 Z",
-  long: "M56 108 C50 66 70 44 100 44 C130 44 150 66 144 108 C150 140 148 176 142 196 L128 190 C136 160 136 130 132 110 L68 110 C64 130 64 160 72 190 L58 196 C52 176 50 140 56 108 Z",
-  bushy: "M52 116 C40 78 58 42 100 42 C142 42 160 78 148 116 C154 132 150 152 142 160 C146 138 142 122 134 114 L66 114 C58 122 54 138 58 160 C50 152 46 132 52 116 Z",
-  straight: "M58 110 C54 64 74 42 100 42 C126 42 146 64 142 110 C146 146 144 178 140 194 L124 190 C130 156 130 128 128 108 L72 108 C70 128 70 156 76 190 L60 194 C56 178 54 146 58 110 Z",
-  wavy: "M54 110 C48 64 70 42 100 42 C130 42 152 64 146 110 C152 142 146 178 138 196 L124 188 C134 158 132 130 130 110 L70 110 C68 130 66 158 76 188 L62 196 C54 178 48 142 54 110 Z",
-  bun: "M62 104 C58 62 76 44 100 44 C124 44 142 62 138 104 Z"
-};
-const HAIR_FRONT = {
-  messy: "M62 92 C62 62 78 48 100 48 C122 48 138 62 138 92 C132 78 126 72 118 76 C112 64 102 66 96 74 C88 64 78 70 76 80 C70 76 64 82 62 92 Z",
-  bushy: "M64 88 C66 62 80 50 100 50 C120 50 134 62 136 88 C130 74 122 68 112 72 C106 62 94 62 88 72 C78 68 70 74 64 88 Z",
-  short: "M62 90 C62 62 78 48 100 48 C124 48 138 64 138 88 C130 72 112 66 96 70 C84 73 72 78 62 90 Z",
-  tousled: "M60 92 C60 62 78 46 102 46 C126 46 140 62 138 86 C130 70 116 64 100 70 C86 76 74 82 60 92 Z",
-  spiky: "M64 92 C64 66 78 52 100 52 C122 52 136 66 136 92 C130 80 122 74 112 76 C104 66 94 66 88 76 C78 74 70 80 64 92 Z",
-  straight: "M62 92 C62 62 78 46 100 46 C122 46 138 62 138 92 C134 74 122 64 100 64 C78 64 66 74 62 92 Z",
-  wavy: "M60 94 C60 62 78 46 100 46 C122 46 140 62 140 94 C134 78 124 70 112 74 C104 66 94 66 86 74 C74 70 66 78 60 94 Z",
-  bun: "M62 90 C62 62 78 46 100 46 C122 46 138 62 138 90 C132 74 118 66 100 66 C82 66 68 74 62 90 Z",
-  curly: "M62 92 C62 64 78 50 100 50 C122 50 138 64 138 92 C132 78 120 72 100 72 C80 72 68 78 62 92 Z",
-  wispy: "M64 88 C66 66 80 54 100 54 C120 54 134 66 136 88 C128 76 116 70 100 70 C84 70 72 76 64 88 Z",
-  bald: "M60 100 C58 88 62 80 68 78 L70 96 Z M140 100 C142 88 138 80 132 78 L130 96 Z",
-  long: "M62 98 C62 62 78 46 100 46 C122 46 138 62 138 98 C134 76 124 66 100 66 C76 66 66 76 62 98 Z"
-};
-const HAIR_BACK_FOR = {
-  messy: "cap", bushy: "bushy", short: "cap", tousled: "cap", spiky: "cap",
-  straight: "straight", wavy: "wavy", bun: "bun", curly: "cap", wispy: "cap", bald: "cap", long: "long"
-};
-const BEARDS = {
-  long: "M70 126 C68 160 78 196 100 208 C122 196 132 160 130 126 C126 146 114 154 100 154 C86 154 74 146 70 126 Z",
-  short: "M72 124 C72 148 84 162 100 164 C116 162 128 148 128 124 C124 140 114 146 100 146 C86 146 76 140 72 124 Z",
-  moustache: "M84 128 C90 121 96 123 100 128 C104 123 110 121 116 128 C112 139 104 141 100 136 C96 141 88 139 84 128 Z"
-};
-const NOSES = {
-  straight: "M100 106 L98 122 q4 3 8 0",
-  hooked: "M100 104 C104 112 106 118 102 122 q5 3 8 -1",
-  long: "M100 104 L97 126 q5 3 9 -1",
-  button: "M96 120 q4 4 8 0"
-};
-const MOUTHS = {
-  stern: "M88 136 q12 -3 24 0",
-  soft: "M88 134 q12 6 24 0",
-  smile: "M86 132 q14 10 28 0"
-};
-function eyeMarkup(cx, cy, color) {
-  return `<path d="M${cx - 9} ${cy} q9 -7 18 0 q-9 6 -18 0 Z" fill="#fdf6ea"/>
-<circle cx="${cx}" cy="${cy}" r="3.4" fill="${color}"/><circle cx="${cx}" cy="${cy}" r="1.6" fill="#170f0a"/>`;
-}
-function glassesMarkup(kind) {
-  if (kind === "round") return '<g fill="none" stroke="#2a2018" stroke-width="2.2"><circle cx="86" cy="102" r="11"/><circle cx="114" cy="102" r="11"/><path d="M97 102 h6"/></g>';
-  if (kind === "square") return '<g fill="none" stroke="#2a2018" stroke-width="2.2"><rect x="74" y="93" width="24" height="18" rx="3"/><rect x="102" y="93" width="24" height="18" rx="3"/></g>';
-  if (kind === "halfmoon") return '<g fill="none" stroke="#c9a05a" stroke-width="2"><path d="M76 103 a11 9 0 0 0 22 0M102 103 a11 9 0 0 0 22 0"/></g>';
-  return "";
-}
-function headwearMarkup(kind, robeColor, accent) {
-  if (kind === "pointed") return `<path d="M56 62 C70 20 96 6 118 12 C112 26 118 40 132 56 C110 46 78 48 56 62 Z" fill="${robeColor}" stroke="${accent}" stroke-width="2"/><path d="M44 62 C70 48 130 48 156 62 C130 76 70 76 44 62 Z" fill="${scaleBrightness(robeColor, .8)}" stroke="${accent}" stroke-width="2"/>`;
-  if (kind === "straw") return '<path d="M54 60 C62 32 80 22 100 22 C120 22 138 32 146 60 Z" fill="#d9b45e" stroke="#8a6a2a" stroke-width="2"/><ellipse cx="100" cy="62" rx="58" ry="12" fill="#c9a04e" stroke="#8a6a2a" stroke-width="2"/>';
-  return "";
-}
-function collarMarkup(kind, robeColor, accent) {
-  if (kind === "tie") return `<path d="M86 172 L100 192 L114 172 L114 178 L100 198 L86 178 Z" fill="#f1e6cf"/><path d="M100 190 l-6 8 l6 26 l6 -26 Z" fill="${accent}"/>`;
-  if (kind === "scarf") return `<path d="M70 168 C84 178 116 178 130 168 L132 184 C116 194 84 194 68 184 Z" fill="${accent}"/><path d="M118 186 l6 34 l12 -3 l-8 -33 Z" fill="${accent}"/>`;
-  if (kind === "high") return `<path d="M72 178 L84 148 L100 170 L116 148 L128 178 Z" fill="${scaleBrightness(robeColor, .65)}" stroke="${accent}" stroke-width="1.5"/>`;
-  if (kind === "waistcoat") return `<path d="M86 172 L100 190 L114 172 L118 240 L82 240 Z" fill="${scaleBrightness(accent, .85)}"/>`;
-  return "";
-}
-
 const CHARACTERS = {
-  harry: { name: "Гарри Поттер", house: "g", role: "Ловец Гриффиндора · аврор", years: "род. 31 июля 1980", wand: "падуб, перо феникса, 28 см", patronus: "Олень", traits: ["Храбрость", "Упрямство", "Верность"], bio: ["Мальчик, который выжил: единственный, кто пережил смертельное проклятие в младенчестве. Одиннадцать лет прожил у родственников, не зная, кто он.", "Трижды сходился с Волан-де-Мортом лицом к лицу, выиграл Турнир Трёх Волшебников и собрал Отряд Дамблдора. После войны стал аврором."], look: { skin: "#e8c39e", hair: "#241c18", style: "messy", beard: "none", glasses: "round", eyes: "#3f8f5f", nose: "straight", mouth: "soft", scar: true, collar: "tie" } },
-  hermione: { name: "Гермиона Грейнджер", house: "g", role: "Староста · министр магии", years: "род. 19 сентября 1979", wand: "виноградная лоза, жила дракона", patronus: "Выдра", traits: ["Ум", "Принципиальность", "Смелость"], bio: ["Маггловская дочь, поступившая в Хогвартс с одиннадцатилетним запасом прочитанных книг.", "Основала ГАВНЭ, добивалась прав домовых эльфов и в итоге стала министром магии."], look: { skin: "#eec9a4", hair: "#6b4423", style: "bushy", beard: "none", glasses: "none", eyes: "#7a4a22", nose: "button", mouth: "soft", collar: "tie" } },
-  ron: { name: "Рон Уизли", house: "g", role: "Вратарь · аврор и шутник", years: "род. 1 марта 1980", wand: "ива, волос единорога, 35,6 см", patronus: "Джек-рассел-терьер", traits: ["Верность", "Юмор", "Самоотверженность"], bio: ["Шестой сын в семье, где всё всегда доставалось кому-то раньше него. Дружба с Гарри началась в поезде — с шоколадной лягушки.", "Вратарь сборной и участник Отряда Дамблдора. Потом ушёл помогать брату в лавку волшебных вредилок."], look: { skin: "#f0cba6", hair: "#c25a24", style: "short", beard: "none", glasses: "none", eyes: "#4a7fc4", nose: "long", mouth: "smile", freckles: true, collar: "tie" } },
-  dumbledore: { name: "Альбус Дамблдор", house: "g", role: "Директор Хогвартса", years: "1881 — 1997", wand: "бузина, волос фестрала, 38,1 см", patronus: "Феникс", traits: ["Мудрость", "Расчёт", "Милосердие"], bio: ["Победил Грин-де-Вальда в 1945 году и владел Старшей палочкой.", "Держал больше тайн, чем кто-либо в замке, и платил за это одиночеством. Погиб на Астрономической башне."], look: { skin: "#e6c6a6", hair: "#dcd6cc", style: "long", beard: "long", glasses: "halfmoon", eyes: "#5b8fd6", nose: "long", mouth: "soft", collar: "high", robe: "#3a3a7e" } },
-  mcgonagall: { name: "Минерва МакГонагалл", house: "g", role: "Декан · трансфигурация", years: "род. 4 октября 1935", wand: "пихта, жила дракона, 24,1 см", patronus: "Кошка", traits: ["Строгость", "Справедливость", "Теплота"], bio: ["Зарегистрированный анимаг: серебристая полосатая кошка с отметинами очков вокруг глаз.", "Возглавила оборону замка в Битве за Хогвартс и позже стала директором школы."], look: { skin: "#e9c7a3", hair: "#2b2320", style: "bun", beard: "none", glasses: "square", eyes: "#3f7a52", nose: "straight", mouth: "stern", collar: "high", robe: "#1f5c3a" } },
-  snape: { name: "Северус Снегг", house: "s", role: "Декан Слизерина · зельеварение", years: "1960 — 1998", wand: "не указана в каноне", patronus: "Серебряная лань", traits: ["Расчёт", "Преданность", "Скрытность"], bio: ["Знаток зелий, который всю жизнь любил одну женщину и не простил себе её смерти.", "Двойной агент: Пожиратель смерти для одних и человек Дамблдора для других. Его патронус — лань, как у Лили Эванс."], look: { skin: "#d9c3a4", hair: "#161314", style: "long", beard: "none", glasses: "none", eyes: "#241d1a", nose: "hooked", mouth: "stern", collar: "high", robe: "#14161c" } },
-  slughorn: { name: "Гораций Слизнорт", house: "s", role: "Декан · зельеварение", years: "род. 28 апреля", wand: "не указана в каноне", patronus: "не указан", traits: ["Обаяние", "Расчётливость", "Комфорт"], bio: ["Собиратель талантливых учеников: его «Клуб Слизней» — это связи на всю жизнь и засахаренный ананас.", "Именно он рассказал юному Тому Реддлу о крестражах — и десятилетиями стирал это воспоминание."], look: { skin: "#eec6a0", hair: "#cfc7bb", style: "bald", beard: "moustache", glasses: "none", eyes: "#5f7a4a", nose: "button", mouth: "smile", collar: "waistcoat", robe: "#2a5c3e" } },
-  riddle: { name: "Том Реддл", house: "s", role: "Наследник Слизерина", years: "1926 — 1998", wand: "тис, перо феникса, 34,3 см", patronus: "не способен вызвать", traits: ["Гениальность", "Честолюбие", "Безжалостность"], bio: ["Сирота из маггловского приюта, открывший в себе парселтанг. Образцовый староста и лучший ученик.", "Разделил душу на крестражи, взял имя Лорд Волан-де-Морт и дважды довёл мир до войны."], look: { skin: "#e3cbb0", hair: "#1d1a1c", style: "short", beard: "none", glasses: "none", eyes: "#5a2320", nose: "straight", mouth: "stern", collar: "tie" } },
-  merlin: { name: "Мерлин", house: "s", role: "Легендарный волшебник", years: "Средневековье", wand: "не сохранилась", patronus: "неизвестен", traits: ["Мудрость", "Дипломатия", "Тайна"], bio: ["Самый знаменитый волшебник в истории — и, по преданию, слизеринец.", "Его именем назван орден, который вручают за выдающиеся заслуги перед магическим миром."], look: { skin: "#e2c4a4", hair: "#e4e0d6", style: "long", beard: "long", glasses: "none", eyes: "#4a7fc4", nose: "long", mouth: "soft", headwear: "pointed", collar: "high", robe: "#2b4a8e" } },
-  regulus: { name: "Регулус Блэк", house: "s", role: "Искатель · тот, кто вернулся", years: "1961 — 1979", wand: "не указана в каноне", patronus: "не указан", traits: ["Гордость", "Совесть", "Тихая храбрость"], bio: ["Младший брат Сириуса, любимец родителей. Стал Пожирателем смерти в шестнадцать — и быстро понял, во что ввязался.", "Приказал домовику унести медальон и заменить подделкой, а сам остался в пещере."], look: { skin: "#e8cdb2", hair: "#221d20", style: "tousled", beard: "none", glasses: "none", eyes: "#6b7280", nose: "straight", mouth: "stern", collar: "high", robe: "#1b3a2c" } },
-  luna: { name: "Полумна Лавгуд", house: "r", role: "Магозоолог · «Придира»", years: "род. 13 февраля 1981", wand: "не указана в каноне", patronus: "Заяц", traits: ["Независимость", "Вера в невозможное", "Доброта"], bio: ["Ходила по замку без обуви и говорила вслух то, что другие предпочитали не замечать. Над ней смеялись — она не обижалась.", "Сражалась в Отделе тайн и в Битве за Хогвартс. Стала магозоологом и открыла несколько новых видов."], look: { skin: "#f0d3b4", hair: "#d9c07a", style: "wavy", beard: "none", glasses: "none", eyes: "#9fb6c9", nose: "button", mouth: "soft", earrings: true, collar: "scarf" } },
-  flitwick: { name: "Филиус Флитвик", house: "r", role: "Декан Когтеврана · заклинания", years: "род. 17 октября 1958", wand: "не указана в каноне", patronus: "не указан", traits: ["Точность", "Азарт", "Великодушие"], bio: ["Бывший чемпион по дуэлям. Ростом невысок, но на дуэльном помосте равных ему не было.", "Держал оборону западного крыла в Битве за Хогвартс и вышел невредимым."], look: { skin: "#e0c1a0", hair: "#e6e2d8", style: "wispy", beard: "short", glasses: "none", eyes: "#4a6fa5", nose: "button", mouth: "smile", collar: "high", robe: "#2b3f7e" } },
-  ollivander: { name: "Гаррик Олливандер", house: "r", role: "Мастер волшебных палочек", years: "род. 25 сентября", wand: "сделана им самим", patronus: "не указан", traits: ["Память", "Ремесло", "Проницательность"], bio: ["Помнит каждую проданную палочку: древесину, сердцевину, длину и хозяина.", "«Палочка выбирает волшебника» — его правило, которое оказалось точнее большинства учебников."], look: { skin: "#e7cdb4", hair: "#ded9d0", style: "wispy", beard: "none", glasses: "none", eyes: "#b9c6d6", nose: "long", mouth: "soft", collar: "high", robe: "#3a3560" } },
-  cho: { name: "Чжоу Чанг", house: "r", role: "Ловец Когтеврана", years: "род. 1 сентября 1979", wand: "не указана в каноне", patronus: "Лебедь", traits: ["Талант", "Верность памяти", "Сдержанность"], bio: ["Одна из лучших летунь школы, пошла в Отряд Дамблдора вместе с подругой.", "Пережила гибель Седрика Диггори и сражалась в Битве за Хогвартс."], look: { skin: "#eccdaa", hair: "#181418", style: "straight", beard: "none", glasses: "none", eyes: "#3a2a22", nose: "button", mouth: "soft", collar: "tie" } },
-  newt: { name: "Ньют Саламандер", house: "h", role: "Магозоолог", years: "род. 24 февраля 1897", wand: "не указана в каноне", patronus: "неизвестен", traits: ["Эмпатия", "Упорство", "Неловкость"], bio: ["Чуть не отчислен за опасное существо в замке — заступился Дамблдор. Предпочитал общество нюхлеров обществу коллег.", "Написал «Фантастические твари» и объездил пять континентов с чемоданом-заповедником."], look: { skin: "#eecaa6", hair: "#8a5a2e", style: "tousled", beard: "none", glasses: "none", eyes: "#5f8f7a", nose: "straight", mouth: "soft", freckles: true, collar: "scarf", robe: "#2b5a8e" } },
-  cedric: { name: "Седрик Диггори", house: "h", role: "Капитан и ловец Пуффендуя", years: "1977 — 1995", wand: "ясень, волос единорога, 31 см", patronus: "не указан", traits: ["Честность", "Скромность", "Благородство"], bio: ["Выиграл матч у Гриффиндора честно — даже когда Гарри упал с метлы из-за дементоров.", "Чемпион Турнира, предложивший разделить кубок. Погиб на кладбище первым в этой войне."], look: { skin: "#e9c8a4", hair: "#4a3626", style: "short", beard: "none", glasses: "none", eyes: "#7a8290", nose: "straight", mouth: "soft", collar: "tie" } },
-  tonks: { name: "Нимфадора Тонкс", house: "h", role: "Аврор · метаморфомаг", years: "1973 — 1998", wand: "не указана в каноне", patronus: "Волк", traits: ["Озорство", "Отвага", "Лёгкость"], bio: ["Меняла цвет волос по настроению, чаще всего выбирая пузырчато-розовый.", "Вышла замуж за Ремуса Люпина, несмотря на его сопротивление. Погибла в Битве, оставив сына Тедди."], look: { skin: "#eecdb0", hair: "#e05a9a", style: "spiky", beard: "none", glasses: "none", eyes: "#3a2a22", nose: "button", mouth: "smile", collar: "high", robe: "#3a2a4e" } },
-  sprout: { name: "Помона Стебль", house: "h", role: "Декан Пуффендуя · травология", years: "род. 15 мая", wand: "не указана в каноне", patronus: "не указан", traits: ["Забота", "Терпение", "Практичность"], bio: ["Ходила в заштопанной шляпе и разговаривала с мандрагорами как с детьми.", "Подняла на защиту замка дьявольские силки и мандрагоры — растения сражались наравне с волшебниками."], look: { skin: "#eac59f", hair: "#8a7a62", style: "curly", beard: "none", glasses: "none", eyes: "#5f7a4a", nose: "button", mouth: "smile", headwear: "straw", collar: "plain", robe: "#6b5a2e" } }
+  harry: { name: "Гарри Поттер", house: "g", role: "Ловец Гриффиндора · аврор", years: "род. 31 июля 1980", wand: "падуб, перо феникса, 28 см", patronus: "Олень", traits: ["Храбрость", "Упрямство", "Верность"], bio: ["Мальчик, который выжил: единственный, кто пережил смертельное проклятие в младенчестве. Одиннадцать лет прожил у родственников, не зная, кто он.", "Трижды сходился с Волан-де-Мортом лицом к лицу, выиграл Турнир Трёх Волшебников и собрал Отряд Дамблдора. После войны стал аврором."] },
+  hermione: { name: "Гермиона Грейнджер", house: "g", role: "Староста · министр магии", years: "род. 19 сентября 1979", wand: "виноградная лоза, жила дракона", patronus: "Выдра", traits: ["Ум", "Принципиальность", "Смелость"], bio: ["Маггловская дочь, поступившая в Хогвартс с одиннадцатилетним запасом прочитанных книг.", "Основала ГАВНЭ, добивалась прав домовых эльфов и в итоге стала министром магии."] },
+  ron: { name: "Рон Уизли", house: "g", role: "Вратарь · аврор и шутник", years: "род. 1 марта 1980", wand: "ива, волос единорога, 35,6 см", patronus: "Джек-рассел-терьер", traits: ["Верность", "Юмор", "Самоотверженность"], bio: ["Шестой сын в семье, где всё всегда доставалось кому-то раньше него. Дружба с Гарри началась в поезде — с шоколадной лягушки.", "Вратарь сборной и участник Отряда Дамблдора. Потом ушёл помогать брату в лавку волшебных вредилок."] },
+  dumbledore: { name: "Альбус Дамблдор", house: "g", role: "Директор Хогвартса", years: "1881 — 1997", wand: "бузина, волос фестрала, 38,1 см", patronus: "Феникс", traits: ["Мудрость", "Расчёт", "Милосердие"], bio: ["Победил Грин-де-Вальда в 1945 году и владел Старшей палочкой.", "Держал больше тайн, чем кто-либо в замке, и платил за это одиночеством. Погиб на Астрономической башне."] },
+  mcgonagall: { name: "Минерва МакГонагалл", house: "g", role: "Декан · трансфигурация", years: "род. 4 октября 1935", wand: "пихта, жила дракона, 24,1 см", patronus: "Кошка", traits: ["Строгость", "Справедливость", "Теплота"], bio: ["Зарегистрированный анимаг: серебристая полосатая кошка с отметинами очков вокруг глаз.", "Возглавила оборону замка в Битве за Хогвартс и позже стала директором школы."] },
+  snape: { name: "Северус Снегг", house: "s", role: "Декан Слизерина · зельеварение", years: "1960 — 1998", wand: "не указана в каноне", patronus: "Серебряная лань", traits: ["Расчёт", "Преданность", "Скрытность"], bio: ["Знаток зелий, который всю жизнь любил одну женщину и не простил себе её смерти.", "Двойной агент: Пожиратель смерти для одних и человек Дамблдора для других. Его патронус — лань, как у Лили Эванс."] },
+  slughorn: { name: "Гораций Слизнорт", house: "s", role: "Декан · зельеварение", years: "род. 28 апреля", wand: "не указана в каноне", patronus: "не указан", traits: ["Обаяние", "Расчётливость", "Комфорт"], bio: ["Собиратель талантливых учеников: его «Клуб Слизней» — это связи на всю жизнь и засахаренный ананас.", "Именно он рассказал юному Тому Реддлу о крестражах — и десятилетиями стирал это воспоминание."] },
+  riddle: { name: "Том Реддл", house: "s", role: "Наследник Слизерина", years: "1926 — 1998", wand: "тис, перо феникса, 34,3 см", patronus: "не способен вызвать", traits: ["Гениальность", "Честолюбие", "Безжалостность"], bio: ["Сирота из маггловского приюта, открывший в себе парселтанг. Образцовый староста и лучший ученик.", "Разделил душу на крестражи, взял имя Лорд Волан-де-Морт и дважды довёл мир до войны."] },
+  merlin: { name: "Мерлин", house: "s", role: "Легендарный волшебник", years: "Средневековье", wand: "не сохранилась", patronus: "неизвестен", traits: ["Мудрость", "Дипломатия", "Тайна"], bio: ["Самый знаменитый волшебник в истории — и, по преданию, слизеринец.", "Его именем назван орден, который вручают за выдающиеся заслуги перед магическим миром."] },
+  regulus: { name: "Регулус Блэк", house: "s", role: "Искатель · тот, кто вернулся", years: "1961 — 1979", wand: "не указана в каноне", patronus: "не указан", traits: ["Гордость", "Совесть", "Тихая храбрость"], bio: ["Младший брат Сириуса, любимец родителей. Стал Пожирателем смерти в шестнадцать — и быстро понял, во что ввязался.", "Приказал домовику унести медальон и заменить подделкой, а сам остался в пещере."] },
+  luna: { name: "Полумна Лавгуд", house: "r", role: "Магозоолог · «Придира»", years: "род. 13 февраля 1981", wand: "не указана в каноне", patronus: "Заяц", traits: ["Независимость", "Вера в невозможное", "Доброта"], bio: ["Ходила по замку без обуви и говорила вслух то, что другие предпочитали не замечать. Над ней смеялись — она не обижалась.", "Сражалась в Отделе тайн и в Битве за Хогвартс. Стала магозоологом и открыла несколько новых видов."] },
+  flitwick: { name: "Филиус Флитвик", house: "r", role: "Декан Когтеврана · заклинания", years: "род. 17 октября 1958", wand: "не указана в каноне", patronus: "не указан", traits: ["Точность", "Азарт", "Великодушие"], bio: ["Бывший чемпион по дуэлям. Ростом невысок, но на дуэльном помосте равных ему не было.", "Держал оборону западного крыла в Битве за Хогвартс и вышел невредимым."] },
+  ollivander: { name: "Гаррик Олливандер", house: "r", role: "Мастер волшебных палочек", years: "род. 25 сентября", wand: "сделана им самим", patronus: "не указан", traits: ["Память", "Ремесло", "Проницательность"], bio: ["Помнит каждую проданную палочку: древесину, сердцевину, длину и хозяина.", "«Палочка выбирает волшебника» — его правило, которое оказалось точнее большинства учебников."] },
+  cho: { name: "Чжоу Чанг", house: "r", role: "Ловец Когтеврана", years: "род. 1 сентября 1979", wand: "не указана в каноне", patronus: "Лебедь", traits: ["Талант", "Верность памяти", "Сдержанность"], bio: ["Одна из лучших летунь школы, пошла в Отряд Дамблдора вместе с подругой.", "Пережила гибель Седрика Диггори и сражалась в Битве за Хогвартс."] },
+  newt: { name: "Ньют Саламандер", house: "h", role: "Магозоолог", years: "род. 24 февраля 1897", wand: "не указана в каноне", patronus: "неизвестен", traits: ["Эмпатия", "Упорство", "Неловкость"], bio: ["Чуть не отчислен за опасное существо в замке — заступился Дамблдор. Предпочитал общество нюхлеров обществу коллег.", "Написал «Фантастические твари» и объездил пять континентов с чемоданом-заповедником."] },
+  cedric: { name: "Седрик Диггори", house: "h", role: "Капитан и ловец Пуффендуя", years: "1977 — 1995", wand: "ясень, волос единорога, 31 см", patronus: "не указан", traits: ["Честность", "Скромность", "Благородство"], bio: ["Выиграл матч у Гриффиндора честно — даже когда Гарри упал с метлы из-за дементоров.", "Чемпион Турнира, предложивший разделить кубок. Погиб на кладбище первым в этой войне."] },
+  tonks: { name: "Нимфадора Тонкс", house: "h", role: "Аврор · метаморфомаг", years: "1973 — 1998", wand: "не указана в каноне", patronus: "Волк", traits: ["Озорство", "Отвага", "Лёгкость"], bio: ["Меняла цвет волос по настроению, чаще всего выбирая пузырчато-розовый.", "Вышла замуж за Ремуса Люпина, несмотря на его сопротивление. Погибла в Битве, оставив сына Тедди."] },
+  sprout: { name: "Помона Стебль", house: "h", role: "Декан Пуффендуя · травология", years: "род. 15 мая", wand: "не указана в каноне", patronus: "не указан", traits: ["Забота", "Терпение", "Практичность"], bio: ["Ходила в заштопанной шляпе и разговаривала с мандрагорами как с детьми.", "Подняла на защиту замка дьявольские силки и мандрагоры — растения сражались наравне с волшебниками."] }
 };
 const CHARACTER_IDS = Object.keys(CHARACTERS);
 const CHARACTER_ID_BY_NAME = {};
 CHARACTER_IDS.forEach((id) => { CHARACTER_ID_BY_NAME[CHARACTERS[id].name] = id; });
 
-/** Рисованный портрет — запасной вариант, если своего файла нет. */
-function drawPortraitSvg(characterId, size) {
-  const character = CHARACTERS[characterId];
-  const look = character.look;
-  const house = HOUSES[character.house];
-  const id = ++svgUniqueId;
-  const isTiny = size <= 40;
-  const robe = look.robe || house.buttonTo;
-  const accent = house.accent;
-  const skinShade = scaleBrightness(look.skin, .86);
-
-  let hatch = "";
-  if (!isTiny) for (let x = -240; x < 220; x += 12) hatch += `<path d="M${x} 240 L${x + 240} 0"/>`;
-
-  let svg = `<svg viewBox="0 0 200 240" width="${size}" role="img" aria-label="${character.name}">
-<defs><radialGradient id="bg${id}" cx="50%" cy="34%" r="78%"><stop offset="0" stop-color="${house.field[0]}"/><stop offset="1" stop-color="${scaleBrightness(house.field[1], .7)}"/></radialGradient>
-<clipPath id="frame${id}"><rect width="200" height="240" rx="14"/></clipPath></defs>
-<g clip-path="url(#frame${id})">
-<rect width="200" height="240" fill="url(#bg${id})"/>
-${isTiny ? "" : `<g stroke="${accent}" stroke-width="1" opacity=".07" fill="none">${hatch}</g>`}
-<circle cx="100" cy="96" r="66" fill="${house.primary}" opacity=".22"/>
-<path d="${HAIR_BACK[HAIR_BACK_FOR[look.style]]}" fill="${scaleBrightness(look.hair, .8)}"/>
-<path d="M26 240 C28 198 54 176 100 172 C146 176 172 198 174 240 Z" fill="${robe}" stroke="${scaleBrightness(robe, .6)}" stroke-width="2"/>
-${collarMarkup(look.collar, robe, accent)}
-<path d="M88 138 h24 v34 h-24 Z" fill="${skinShade}"/>
-<ellipse cx="100" cy="104" rx="38" ry="44" fill="${look.skin}"/>
-<circle cx="62" cy="108" r="7" fill="${skinShade}"/><circle cx="138" cy="108" r="7" fill="${skinShade}"/>
-<path d="${HAIR_FRONT[look.style]}" fill="${look.hair}"/>`;
-
-  if (look.style === "messy") svg += `<path d="M84 52 l6 -13 l6 13 M104 48 l7 -14 l6 14 M120 54 l8 -11 l4 13" fill="${look.hair}"/>`;
-  if (look.style === "spiky") svg += `<path d="M76 56 l4 -18 l8 16 M96 50 l5 -20 l7 18 M116 54 l7 -17 l6 17" fill="${look.hair}"/>`;
-  if (look.style === "bushy") svg += `<g fill="${look.hair}"><circle cx="58" cy="96" r="12"/><circle cx="142" cy="96" r="12"/><circle cx="54" cy="120" r="11"/><circle cx="146" cy="120" r="11"/></g>`;
-  if (look.style === "curly") svg += `<g fill="${look.hair}"><circle cx="70" cy="74" r="12"/><circle cx="88" cy="62" r="12"/><circle cx="110" cy="60" r="12"/><circle cx="130" cy="72" r="12"/></g>`;
-  if (look.style === "bun") svg += `<circle cx="100" cy="38" r="16" fill="${look.hair}"/>`;
-  if (look.style === "long") svg += `<path d="M62 92 L62 150 L74 148 L74 90 Z M138 92 L138 150 L126 148 L126 90 Z" fill="${look.hair}"/>`;
-  if (look.beard !== "none") svg += `<path d="${BEARDS[look.beard]}" fill="${look.hair}"/>`;
-
-  svg += `<path d="M76 92 q10 -6 20 -2 M104 90 q10 -4 20 2" fill="none" stroke="${scaleBrightness(look.hair, .75)}" stroke-width="3" stroke-linecap="round"/>
-${eyeMarkup(86, 102, look.eyes)}${eyeMarkup(114, 102, look.eyes)}
-<path d="${NOSES[look.nose]}" fill="none" stroke="${scaleBrightness(look.skin, .72)}" stroke-width="2.4" stroke-linecap="round"/>
-<path d="${MOUTHS[look.mouth]}" fill="none" stroke="#9a5a4a" stroke-width="2.6" stroke-linecap="round"/>`;
-
-  if (look.freckles && !isTiny) svg += '<g fill="#b98a5e" opacity=".65"><circle cx="80" cy="118" r="1.3"/><circle cx="86" cy="122" r="1.3"/><circle cx="120" cy="118" r="1.3"/><circle cx="114" cy="122" r="1.3"/></g>';
-  if (look.scar) svg += '<path d="M116 68 l-6 9 l6 2 l-6 9" fill="none" stroke="#b3342e" stroke-width="2.2" stroke-linecap="round"/>';
-  svg += glassesMarkup(look.glasses);
-  if (look.earrings && !isTiny) svg += '<g><ellipse cx="62" cy="127" rx="4.5" ry="6.5" fill="#e2603f"/><ellipse cx="138" cy="127" rx="4.5" ry="6.5" fill="#e2603f"/></g>';
-  svg += headwearMarkup(look.headwear, robe, accent);
-  svg += `</g><rect x="1.5" y="1.5" width="197" height="237" rx="13" fill="none" stroke="${accent}" stroke-width="3"/></svg>`;
-  return svg;
-}
-
+/** Шляпа — единственный рисованный объект: она участвует в анимациях. */
 const SORTING_HAT_SVG = `<svg viewBox="0 0 240 210" aria-hidden="true">
 <defs><linearGradient id="hatFabric" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5c33"/><stop offset="1" stop-color="#462c14"/></linearGradient></defs>
 <path d="M76 142 C70 112 82 78 102 52 C114 36 130 24 148 20 C158 18 164 26 158 34 C152 42 148 50 152 60 C162 78 170 98 168 118 C167 130 164 138 160 144 C132 134 102 134 76 142 Z" fill="url(#hatFabric)" stroke="#e8b34b" stroke-opacity=".28" stroke-width="1.5"/>
@@ -1214,8 +1120,7 @@ const SORTING_HAT_SVG = `<svg viewBox="0 0 240 210" aria-hidden="true">
 </svg>`;
 
 /* ==========================================================================
-   4. ВОПРОСЫ
-   Формат варианта: [текст, главный дом (+3), второй дом (+1)]
+   5. ВОПРОСЫ
    ========================================================================== */
 const QUESTION_TITLES = [
   "На пиру в честь начала года ты скорее…",
@@ -1269,7 +1174,6 @@ const QUESTION_OPTIONS = [
   [["тёплая: фото, пледы, чужие кружки", "h", "r"], ["книги и находки с моей системой", "r", "s"], ["безупречно: всё на местах", "s", "h"], ["бардак: жизнь важнее порядка", "g", "s"]],
   [["понимать", "r", "s"], ["не предавать себя", "g", "h"], ["состояться", "s", "r"], ["быть с теми, кого любишь", "h", "g"]]
 ];
-// Защита от рассинхрона двух массивов: собираем только полные пары.
 const QUESTIONS = QUESTION_TITLES.slice(0, QUESTION_OPTIONS.length).map((title, index) => ({
   title,
   options: QUESTION_OPTIONS[index].map(([text, mainHouse, secondHouse]) => ({
@@ -1302,24 +1206,16 @@ const HAT_WHISPERS = ["Хм-м-м… любопытно…", "Не торопи�
 const CEREMONY_LINES = ["Так-так-так…", "Хм… здесь есть и смелость…", "И недюжинный ум… и верность…", "Хитрость тоже…", "Но куда же тебя отправить?.."];
 
 /* ==========================================================================
-   5. ХРАНИЛИЩЕ АССЕТОВ — IndexedDB, значения хранятся как Blob
-   Никакого base64: он раздувает объём на треть и забивает localStorage.
+   6. ХРАНИЛИЩЕ — IndexedDB, значения как Blob
    ========================================================================== */
 const DB_NAME = "hogwarts-workshop";
 const DB_VERSION = 1;
 const STORE_NAME = "assets";
 
 const assetStore = {
-  db: null,
-  available: false,
-  memoryFallback: new Map(),   // если IndexedDB запрещён — работаем в памяти
-  failureReason: "",
-
+  db: null, available: false, memoryFallback: new Map(), failureReason: "",
   async init() {
-    if (!("indexedDB" in window)) {
-      this.failureReason = "Браузер не поддерживает IndexedDB.";
-      return;
-    }
+    if (!("indexedDB" in window)) { this.failureReason = "Браузер не поддерживает IndexedDB."; return; }
     try {
       this.db = await new Promise((resolve, reject) => {
         const request = indexedDB.open(DB_NAME, DB_VERSION);
@@ -1336,7 +1232,6 @@ const assetStore = {
       this.failureReason = "Браузер запретил IndexedDB (приватный режим или открытие с диска).";
     }
   },
-
   async readAll() {
     if (!this.available) return new Map(this.memoryFallback);
     return new Promise((resolve, reject) => {
@@ -1352,7 +1247,6 @@ const assetStore = {
       tx.onerror = () => reject(tx.error);
     });
   },
-
   async put(key, value) {
     if (!this.available) { this.memoryFallback.set(key, value); return false; }
     await new Promise((resolve, reject) => {
@@ -1364,7 +1258,6 @@ const assetStore = {
     });
     return true;
   },
-
   async remove(key) {
     if (!this.available) { this.memoryFallback.delete(key); return; }
     await new Promise((resolve, reject) => {
@@ -1374,7 +1267,6 @@ const assetStore = {
       tx.onerror = () => reject(tx.error);
     });
   },
-
   async clear() {
     if (!this.available) { this.memoryFallback.clear(); return; }
     await new Promise((resolve, reject) => {
@@ -1386,40 +1278,41 @@ const assetStore = {
   }
 };
 
-/** Свои ассеты: ключ → { blob, url, name, type, saved } */
 const localAssets = new Map();
-/** Общие ассеты с сервера: ключ → путь к файлу */
 const sharedAssets = new Map();
-/** Отдельный трек «только для себя» из панели музыки */
-let personalTrack = null;
-
 const assetKey = (kind, id) => kind + ":" + id;
 
 function releaseLocalUrl(key) {
   const entry = localAssets.get(key);
   if (entry && entry.url) URL.revokeObjectURL(entry.url);
 }
-
 function localUrlFor(kind, id) {
   const entry = localAssets.get(assetKey(kind, id));
   return entry ? entry.url : null;
 }
-function sharedUrlFor(kind, id) {
-  return sharedAssets.get(assetKey(kind, id)) || null;
-}
+function sharedUrlFor(kind, id) { return sharedAssets.get(assetKey(kind, id)) || null; }
 function crestSource(houseKey) { return localUrlFor("crest", houseKey) || sharedUrlFor("crest", houseKey); }
 function portraitSource(characterId) { return localUrlFor("portrait", characterId) || sharedUrlFor("portrait", characterId); }
 
+/** Плашка с инициалами — то, что видно, пока файла нет. Никаких рисованных гербов. */
+function plateMarkup(mark, house, size, ratio) {
+  return `<div class="asset-plate" style="--plate-size:${size}px;--plate-ratio:${ratio};--plate-accent:${house.accent};--plate-line:${hexToRgba(house.accent, .38)};--plate-glow:${hexToRgba(house.primary, .3)}"><span class="plate-mark">${mark}</span></div>`;
+}
+function initialsOf(name) {
+  return name.split(/\s+/).slice(0, 2).map((word) => word[0]).join("").toUpperCase();
+}
 function crestMarkup(houseKey, size) {
   const source = crestSource(houseKey);
-  return source ? `<img src="${source}" width="${size}" alt="Герб: ${HOUSES[houseKey].name}">` : drawCrestSvg(houseKey, size);
+  if (source) return `<img src="${source}" width="${size}" alt="Герб: ${HOUSES[houseKey].name}">`;
+  return plateMarkup(HOUSES[houseKey].initial, HOUSES[houseKey], size, "220/272");
 }
 function portraitMarkup(characterId, size) {
   const source = portraitSource(characterId);
-  return source ? `<img src="${source}" alt="${CHARACTERS[characterId].name}">` : drawPortraitSvg(characterId, size);
+  if (source) return `<img src="${source}" alt="${CHARACTERS[characterId].name}">`;
+  const character = CHARACTERS[characterId];
+  return plateMarkup(initialsOf(character.name), HOUSES[character.house], size, "200/240");
 }
 
-/** Кэш загруженных картинок гербов — нужен для рисования PNG-карточки результата. */
 const crestImageCache = {};
 function refreshAssetPlaceholders() {
   selectAll("[data-crest]").forEach((element) => {
@@ -1440,7 +1333,6 @@ function refreshAssetPlaceholders() {
   });
 }
 
-/* --- поиск общих ассетов в папке assets/ --- */
 function probeImage(url) {
   return new Promise((resolve) => {
     const image = new Image();
@@ -1461,19 +1353,13 @@ function probeAudio(url) {
 const IMAGE_EXTENSIONS = ["png", "webp", "jpg"];
 const AUDIO_EXTENSIONS = ["mp3", "ogg", "m4a", "wav"];
 
-/**
- * Сначала пробуем manifest.json — его всегда кладёт экспорт.
- * Если манифеста нет (файлы закинули руками), проверяем ВСЕ имена,
- * без «якорных» файлов: иначе одиночный Слизерин не подхватится.
- */
+/** Сначала манифест, иначе проверяем все имена — без «якорных» файлов. */
 async function loadSharedAssets() {
   let manifest = null;
   try {
     const response = await fetch("assets/manifest.json", { cache: "no-store" });
     if (response.ok) manifest = await response.json();
-  } catch (error) {
-    // На file:// fetch запрещён — это ожидаемо, идём по запасному пути.
-  }
+  } catch (error) { /* на file:// fetch запрещён — идём запасным путём */ }
 
   if (manifest && typeof manifest === "object") {
     HOUSE_KEYS.forEach((key) => {
@@ -1503,20 +1389,18 @@ async function loadSharedAssets() {
   }
 
   refreshAssetPlaceholders();
-  if (sharedAssets.has("music:theme")) {
-    select("#option-shared").classList.remove("unavailable");
-    if (musicPlayer.playing && musicPlayer.source === "builtin") {
-      musicPlayer.playUrl(sharedAssets.get("music:theme"), "shared");
-    }
+  updateMusicAvailability();
+  if (sharedAssets.has("music:theme") && !musicPlayer.playing && musicPlayer.startedByUser) {
+    musicPlayer.playUrl(sharedAssets.get("music:theme"), "shared");
   }
   if (IS_WORKSHOP_MODE) renderWorkshop();
 }
 
 /* ==========================================================================
-   6. ЗВУК: короткие эффекты и фоновая музыка
+   7. ЗВУК: короткие эффекты + фоновый трек из assets
    ========================================================================== */
 const soundEngine = {
-  enabled: true, context: null, master: null, effectsBus: null, musicBus: null, musicVolume: null,
+  enabled: true, context: null, master: null, effectsBus: null, musicBus: null, musicVolume: null, noiseBuffer: null,
 
   init() {
     if (this.context) return;
@@ -1527,27 +1411,16 @@ const soundEngine = {
       this.master = context.createGain();
       this.master.gain.value = this.enabled ? .9 : 0;
       this.master.connect(context.destination);
-
       this.effectsBus = context.createGain();
       this.effectsBus.gain.value = .9;
       this.effectsBus.connect(this.master);
-
       this.musicVolume = context.createGain();
       this.musicVolume.gain.value = .55;
       this.musicBus = context.createGain();
       this.musicBus.connect(this.musicVolume);
       this.musicVolume.connect(this.master);
-
-      // Небольшое эхо — чтобы шкатулка звучала как в большом зале.
-      const delay = context.createDelay(1);
-      delay.delayTime.value = .31;
-      const feedback = context.createGain(); feedback.gain.value = .2;
-      const wet = context.createGain(); wet.gain.value = .15;
-      this.musicBus.connect(delay); delay.connect(feedback); feedback.connect(delay);
-      delay.connect(wet); wet.connect(this.master);
-    } catch (error) { /* звука не будет, сайт работает дальше */ }
+    } catch (error) {}
   },
-
   tone(startFreq, endFreq, duration, type, volume) {
     if (!this.context || !this.enabled || this.context.state !== "running") return;
     const context = this.context, now = context.currentTime;
@@ -1562,7 +1435,6 @@ const soundEngine = {
     oscillator.connect(gain); gain.connect(this.effectsBus);
     oscillator.start(now); oscillator.stop(now + duration + .05);
   },
-
   bell(frequency, volume, delaySeconds) {
     if (!this.context || !this.enabled || this.context.state !== "running") return;
     const context = this.context, start = context.currentTime + (delaySeconds || 0);
@@ -1577,21 +1449,43 @@ const soundEngine = {
       oscillator.start(start); oscillator.stop(start + 1.7);
     });
   },
-
+  whoosh(rising) {
+    if (!this.context || !this.enabled || this.context.state !== "running") return;
+    const context = this.context, now = context.currentTime;
+    if (!this.noiseBuffer) {
+      const buffer = context.createBuffer(1, Math.floor(context.sampleRate * .6), context.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+      this.noiseBuffer = buffer;
+    }
+    const source = context.createBufferSource();
+    source.buffer = this.noiseBuffer;
+    const filter = context.createBiquadFilter();
+    filter.type = "bandpass"; filter.Q.value = 1.1;
+    filter.frequency.setValueAtTime(rising ? 340 : 1500, now);
+    filter.frequency.exponentialRampToValueAtTime(rising ? 1500 : 320, now + .45);
+    const gain = context.createGain();
+    gain.gain.setValueAtTime(.0001, now);
+    gain.gain.exponentialRampToValueAtTime(.075, now + .1);
+    gain.gain.exponentialRampToValueAtTime(.0001, now + .5);
+    source.connect(filter); filter.connect(gain); gain.connect(this.effectsBus);
+    source.start(now); source.stop(now + .55);
+  },
   select() { this.tone(659, 880, .22, "triangle", .1); },
   tick() { this.tone(760, 980, .09, "sine", .04); },
   back() { this.tone(440, 330, .18, "triangle", .07); },
-  reveal() { [523, 659, 784, 1047].forEach((f, i) => this.bell(f, .09, i * .09)); },
-
+  landing() { this.tone(150, 88, .3, "sine", .1); this.bell(392, .05, .02); },
+  fanfare() {
+    [523, 659, 784, 1047, 1319].forEach((f, i) => this.bell(f, .085, i * .075));
+    this.tone(131, 131, 1.5, "sine", .06);
+  },
   setEnabled(enabled) {
     this.enabled = enabled;
     if (this.context) {
       if (enabled) {
         this.context.resume().catch(() => {});
         this.master.gain.setTargetAtTime(.9, this.context.currentTime, .05);
-      } else {
-        this.master.gain.setTargetAtTime(0, this.context.currentTime, .04);
-      }
+      } else this.master.gain.setTargetAtTime(0, this.context.currentTime, .04);
     }
     select("#sound-button").classList.toggle("muted", !enabled);
     select("#sound-button").setAttribute("aria-pressed", String(enabled));
@@ -1600,71 +1494,10 @@ const soundEngine = {
   }
 };
 
-/* Оригинальный вальс музыкальной шкатулки — не копия темы из фильма. */
-const MELODY = [[71,0,1],[76,1,1],[79,2,1],[78,3,2],[74,5,1],[76,6,1],[71,7,1],[72,8,1],[71,9,2],[69,12,1],[72,13,1],[76,14,1],[74,15,2],[71,17,1],[72,18,1],[69,19,1],[66,20,1],[67,21,2],[71,24,1],[76,25,1],[79,26,1],[81,27,2],[78,29,1],[79,30,1],[76,31,1],[74,32,1],[72,33,2],[71,35,1],[69,36,1],[71,37,1],[72,38,1],[74,39,2],[76,41,1],[78,42,1],[74,43,1],[71,44,1],[76,45,3]];
-const BASS_LINE = [40,43,40,47,45,43,40,43,40,45,48,45,45,43,47,40];
-const BEAT_SECONDS = .62;
-const LOOP_BEATS = 48;
-const midiToFrequency = (midi) => 440 * Math.pow(2, (midi - 69) / 12);
-
+/** Фоновая музыка — только готовый файл: с сайта, из мастерской или свой. */
 const musicPlayer = {
-  source: "builtin", playing: false, wasPlayingBeforeHide: false,
-  schedulerId: 0, loopStartTime: 0, noteIndex: 0,
+  source: null, playing: false, startedByUser: false, wasPlayingBeforeHide: false,
   audioElement: null, mediaSourceNode: null, personalUrl: null,
-
-  scheduleNote(midi, startTime, beats, volume) {
-    const context = soundEngine.context;
-    const frequency = midiToFrequency(midi);
-    const gain = context.createGain();
-    gain.gain.setValueAtTime(0, startTime);
-    gain.gain.linearRampToValueAtTime(volume, startTime + .008);
-    gain.gain.exponentialRampToValueAtTime(.0001, startTime + beats * BEAT_SECONDS + 1.1);
-    const fundamental = context.createOscillator(); fundamental.frequency.value = frequency;
-    const overtone = context.createOscillator(); overtone.frequency.value = frequency * 4;
-    const overtoneGain = context.createGain(); overtoneGain.gain.value = .16;
-    fundamental.connect(gain); overtone.connect(overtoneGain); overtoneGain.connect(gain);
-    gain.connect(soundEngine.musicBus);
-    const stopAt = startTime + beats * BEAT_SECONDS + 1.3;
-    fundamental.start(startTime); overtone.start(startTime);
-    fundamental.stop(stopAt); overtone.stop(stopAt);
-  },
-
-  playBuiltin() {
-    soundEngine.init();
-    if (!soundEngine.context) return;
-    this.pauseAudioElement();
-    this.source = "builtin"; this.playing = true;
-    this.loopStartTime = soundEngine.context.currentTime + .12;
-    this.noteIndex = 0;
-    clearInterval(this.schedulerId);
-    this.schedulerId = setInterval(() => {
-      if (!soundEngine.context || this.source !== "builtin" || soundEngine.context.state !== "running") return;
-      const now = soundEngine.context.currentTime;
-      // Если контекст был заморожен и отстал — начинаем цикл заново, а не вываливаем залп нот.
-      if (this.loopStartTime + LOOP_BEATS * BEAT_SECONDS < now - .25) {
-        this.loopStartTime = now + .12; this.noteIndex = 0;
-      }
-      const scheduleAhead = now + .5;
-      let guard = 0;
-      while (guard++ < 64) {
-        if (this.noteIndex >= MELODY.length + BASS_LINE.length) {
-          this.loopStartTime += LOOP_BEATS * BEAT_SECONDS; this.noteIndex = 0; continue;
-        }
-        let time, midi, beats, volume;
-        if (this.noteIndex < MELODY.length) {
-          const [m, beat, length] = MELODY[this.noteIndex];
-          time = this.loopStartTime + beat * BEAT_SECONDS; midi = m; beats = length; volume = .16;
-        } else {
-          const barIndex = this.noteIndex - MELODY.length;
-          time = this.loopStartTime + barIndex * 3 * BEAT_SECONDS; midi = BASS_LINE[barIndex]; beats = 2.4; volume = .06;
-        }
-        if (time > scheduleAhead) break;
-        if (time >= now - .03) this.scheduleNote(midi, Math.max(time, now + .01), beats, volume);
-        this.noteIndex++;
-      }
-    }, 140);
-    this.syncRadios();
-  },
 
   ensureAudioElement() {
     if (this.audioElement) return;
@@ -1673,40 +1506,36 @@ const musicPlayer = {
     try {
       this.mediaSourceNode = soundEngine.context.createMediaElementSource(this.audioElement);
       this.mediaSourceNode.connect(soundEngine.musicBus);
-    } catch (error) { /* если узел уже создан — просто играем напрямую */ }
+    } catch (error) {}
   },
-
   playUrl(url, sourceName) {
     soundEngine.init();
     if (!soundEngine.context) return;
-    clearInterval(this.schedulerId);
     this.ensureAudioElement();
     this.source = sourceName; this.playing = true;
     this.audioElement.src = url;
     this.audioElement.play().catch(() => {});
     this.syncRadios();
+    updateMusicAvailability();
   },
-
-  pauseAudioElement() { if (this.audioElement) this.audioElement.pause(); },
-
   stop() {
-    clearInterval(this.schedulerId);
-    this.pauseAudioElement();
+    if (this.audioElement) this.audioElement.pause();
     this.playing = false;
+    this.source = null;
     this.syncRadios();
+    updateMusicAvailability();
   },
-
   choose(sourceName) {
     soundEngine.init();
-    if (sourceName === "builtin") { this.playBuiltin(); return; }
+    this.startedByUser = true;
     if (sourceName === "shared") {
       const url = sharedAssets.get("music:theme");
-      if (url) this.playUrl(url, "shared"); else this.playBuiltin();
+      if (url) this.playUrl(url, "shared"); else this.stop();
       return;
     }
     if (sourceName === "workshop") {
       const entry = localAssets.get("music:theme");
-      if (entry) this.playUrl(entry.url, "workshop"); else this.playBuiltin();
+      if (entry) this.playUrl(entry.url, "workshop"); else this.stop();
       return;
     }
     if (sourceName === "personal") {
@@ -1714,23 +1543,20 @@ const musicPlayer = {
       else select("#personal-track-input").click();
     }
   },
-
   loadPersonalFile(file) {
     if (!file || !/^audio\//.test(file.type)) { showToast("Это не аудиофайл", "#icon-close"); return; }
     soundEngine.init();
     if (this.personalUrl) URL.revokeObjectURL(this.personalUrl);
     this.personalUrl = URL.createObjectURL(file);
-    personalTrack = file;
+    this.startedByUser = true;
     select("#personal-track-name").textContent = file.name;
     select("#personal-track-name").classList.add("loaded");
     this.playUrl(this.personalUrl, "personal");
     showToast("Трек играет", "#icon-music");
   },
-
   setVolume(value) {
     if (soundEngine.musicVolume) soundEngine.musicVolume.gain.setTargetAtTime(value, soundEngine.context.currentTime, .05);
   },
-
   syncRadios() {
     selectAll('input[name="music-source"]').forEach((radio) => {
       radio.checked = this.playing && radio.value === this.source;
@@ -1742,28 +1568,44 @@ const musicPlayer = {
       workshopButton.querySelector("use").setAttribute("href", isPlayingWorkshop ? "#icon-stop" : "#icon-play");
     }
   },
-
   suspendForHiddenTab() {
     this.wasPlayingBeforeHide = this.playing;
-    clearInterval(this.schedulerId);
-    this.pauseAudioElement();
+    if (this.audioElement) this.audioElement.pause();
     if (soundEngine.context && soundEngine.context.state === "running") soundEngine.context.suspend().catch(() => {});
   },
-
   resumeAfterHiddenTab() {
     if (!soundEngine.context || !this.wasPlayingBeforeHide) return;
     if (soundEngine.enabled) soundEngine.context.resume().catch(() => {});
-    if (this.source === "builtin") this.playBuiltin();
-    else if (this.audioElement) this.audioElement.play().catch(() => {});
+    if (this.audioElement) this.audioElement.play().catch(() => {});
   }
 };
 
+function updateMusicAvailability() {
+  const hasShared = sharedAssets.has("music:theme");
+  const hasWorkshop = localAssets.has("music:theme");
+  select("#option-shared").classList.toggle("unavailable", !hasShared);
+  select("#option-workshop").classList.toggle("unavailable", !hasWorkshop);
+  const status = select("#music-status");
+  if (musicPlayer.playing) {
+    const label = musicPlayer.source === "shared" ? "Играет трек сайта"
+      : musicPlayer.source === "workshop" ? "Играет трек мастерской" : "Играет твой трек";
+    status.textContent = label;
+  } else if (hasShared) {
+    status.textContent = "Трек сайта найден — включится после первого касания страницы.";
+  } else if (hasWorkshop) {
+    status.textContent = "Трек сайта не найден. Есть трек в мастерской.";
+  } else {
+    status.textContent = "Фонового трека на сайте пока нет. Можно загрузить свой.";
+  }
+}
+
 document.addEventListener("pointerdown", () => {
   soundEngine.init();
-  if (!musicPlayer.playing) {
-    if (sharedAssets.has("music:theme")) musicPlayer.playUrl(sharedAssets.get("music:theme"), "shared");
-    else musicPlayer.playBuiltin();
+  musicPlayer.startedByUser = true;
+  if (!musicPlayer.playing && sharedAssets.has("music:theme")) {
+    musicPlayer.playUrl(sharedAssets.get("music:theme"), "shared");
   }
+  updateMusicAvailability();
 }, { once: true });
 
 select("#sound-button").onclick = () => { soundEngine.init(); soundEngine.setEnabled(!soundEngine.enabled); };
@@ -1771,6 +1613,7 @@ select("#music-button").onclick = (event) => {
   event.stopPropagation();
   const panel = select("#music-panel");
   panel.hidden = !panel.hidden;
+  if (!panel.hidden) updateMusicAvailability();
 };
 selectAll('input[name="music-source"]').forEach((radio) => {
   radio.onchange = () => { if (radio.checked) musicPlayer.choose(radio.value); };
@@ -1782,7 +1625,6 @@ select("#personal-track-input").onchange = (event) => {
 };
 select("#music-volume").oninput = (event) => { soundEngine.init(); musicPlayer.setVolume(event.target.value / 100); };
 
-/* --- бургер-меню --- */
 select("#burger-button").onclick = (event) => {
   event.stopPropagation();
   const menu = select("#burger-menu");
@@ -1809,8 +1651,13 @@ document.addEventListener("click", (event) => {
   if (!card.hidden && characterCardState.pinned && !card.contains(event.target) && !event.target.closest(".alumni-button")) closeCharacterCard();
 });
 
+/* названия факультетов в песне открывают досье */
+selectAll("[data-house-word]").forEach((button) => {
+  button.onclick = () => { soundEngine.tick(); openDossier(button.dataset.houseWord); };
+});
+
 /* ==========================================================================
-   7. ЗВЁЗДНОЕ НЕБО И ДЕКОРАЦИИ
+   8. НЕБО И ДЕКОРАЦИИ
    ========================================================================== */
 const starfield = {
   canvas: select("#starfield"), context: null, stars: [], shootingStar: null,
@@ -1835,7 +1682,6 @@ const starfield = {
       });
     }
   },
-
   draw(time) {
     const context = this.context;
     if (!context) return;
@@ -1865,21 +1711,18 @@ const starfield = {
       if (star.life <= 0) this.shootingStar = null;
     }
   },
-
   loop(time) {
     this.frameId = requestAnimationFrame((t) => this.loop(t));
-    if (IS_LOW_POWER && time - this.lastDrawTime < 33) return;   // ~30 к/с на телефоне
+    if (IS_LOW_POWER && time - this.lastDrawTime < 33) return;
     this.lastDrawTime = time;
     this.draw(time);
   },
-
   start() {
     if (PREFERS_REDUCED_MOTION) { this.draw(0); return; }
     if (this.frameId) return;
     this.nextShootingStarAt = performance.now() + 7000;
     this.frameId = requestAnimationFrame((t) => this.loop(t));
   },
-
   stop() { cancelAnimationFrame(this.frameId); this.frameId = 0; }
 };
 starfield.resize();
@@ -1899,7 +1742,6 @@ addEventListener("resize", () => {
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(() => {
     const width = innerWidth, height = innerHeight;
-    // На телефоне скрытие адресной строки меняет только высоту — канвас не пересоздаём.
     const isMinorChange = width === lastWidth && Math.abs(height - lastHeight) < 150;
     lastWidth = width; lastHeight = height;
     if (!isMinorChange) { starfield.resize(); if (PREFERS_REDUCED_MOTION) starfield.draw(0); }
@@ -1937,23 +1779,68 @@ ${[[64,176],[152,168],[255,136],[352,186],[483,116],[612,178],[774,132],[912,168
 select("#intro-hat").innerHTML = SORTING_HAT_SVG;
 select("#finished-hat").innerHTML = SORTING_HAT_SVG;
 select("#ceremony-hat").innerHTML = SORTING_HAT_SVG;
+select("#hat-drop-hat").innerHTML = SORTING_HAT_SVG;
 select("#song-hat").innerHTML = '<div class="hat-small">' + SORTING_HAT_SVG + '</div>';
 
 /* ==========================================================================
-   8. ТЕСТ
+   9. НАДЕВАНИЕ ШЛЯПЫ
+   ========================================================================== */
+const hatDrop = { timers: [], running: false, onFinished: null };
+
+function finishHatDrop() {
+  if (!hatDrop.running) return;
+  hatDrop.running = false;
+  hatDrop.timers.forEach(clearTimeout);
+  hatDrop.timers = [];
+  const overlay = select("#hat-drop");
+  overlay.classList.remove("shown", "lifting");
+  overlay.hidden = true;
+  const callback = hatDrop.onFinished;
+  hatDrop.onFinished = null;
+  if (callback) callback();
+}
+function playHatDrop(onFinished) {
+  if (PREFERS_REDUCED_MOTION) { onFinished(); return; }
+  const overlay = select("#hat-drop");
+  hatDrop.running = true;
+  hatDrop.onFinished = onFinished;
+  overlay.hidden = false;
+  overlay.classList.remove("lifting");
+  const hat = select("#hat-drop-hat");
+  hat.style.animation = "none";
+  void hat.offsetWidth;
+  hat.style.animation = "";
+  requestAnimationFrame(() => overlay.classList.add("shown"));
+  soundEngine.whoosh(false);
+
+  hatDrop.timers.push(setTimeout(() => {
+    soundEngine.landing();
+    spawnSparks(innerWidth / 2, innerHeight * .56, ["#f6d488", "#e8b34b", "#fff6e0"], IS_LOW_POWER ? 26 : 54);
+  }, 790));
+
+  hatDrop.timers.push(setTimeout(() => {
+    overlay.classList.add("lifting");
+    soundEngine.whoosh(true);
+    if (hatDrop.onFinished) { const callback = hatDrop.onFinished; hatDrop.onFinished = null; callback(); }
+  }, 1280));
+
+  hatDrop.timers.push(setTimeout(() => {
+    overlay.classList.remove("shown", "lifting");
+    overlay.hidden = true;
+    hatDrop.running = false;
+    hatDrop.timers = [];
+  }, 1760));
+}
+select("#hat-drop").onclick = finishHatDrop;
+
+/* ==========================================================================
+   10. ТЕСТ
    ========================================================================== */
 const quizState = {
-  phase: "landing",        // landing | quiz | ceremony | result | idle
-  mode: "main",            // main | tiebreak
-  index: 0,
-  answers: [],
-  tieQuestions: [],
-  tieAnswers: [],
-  hadTiebreak: false,
-  busy: false,
-  result: null,
-  timers: [],
-  ceremonyTimers: []
+  phase: "landing", mode: "main", index: 0,
+  answers: [], tieQuestions: [], tieAnswers: [],
+  hadTiebreak: false, busy: false, result: null,
+  timers: [], ceremonyTimers: []
 };
 const ANSWER_LETTERS = ["А", "Б", "В", "Г"];
 
@@ -1966,15 +1853,14 @@ function currentQuestion() {
   return quizState.mode === "main" ? QUESTIONS[quizState.index] : quizState.tieQuestions[quizState.index];
 }
 function updateNavCtaLabel() {
-  const label = quizState.phase === "quiz" ? "Продолжить"
+  select("#nav-cta").textContent =
+    quizState.phase === "quiz" ? "Продолжить"
     : quizState.phase === "ceremony" ? "Пропустить"
     : quizState.phase === "result" ? "Заново" : "Пройти тест";
-  select("#nav-cta").textContent = label;
 }
 function scrollQuizIntoViewOnMobile() {
   if (!isNarrowScreen()) return;
-  const card = select(".quiz-card");
-  const rect = card.getBoundingClientRect();
+  const rect = select(".quiz-card").getBoundingClientRect();
   if (rect.top < 70 || rect.top > innerHeight * .42) {
     scrollTo({ top: scrollY + rect.top - 76, behavior: PREFERS_REDUCED_MOTION ? "auto" : "smooth" });
   }
@@ -1991,7 +1877,19 @@ function startQuiz() {
   renderCurrentQuestion();
   updateProgress();
   updateNavCtaLabel();
+
+  const card = select(".quiz-card");
+  card.classList.remove("arriving");
+  void card.offsetWidth;
+  card.classList.add("arriving");
+  setTimeout(() => card.classList.remove("arriving"), 1100);
+
+  select("#sorting").scrollIntoView({ behavior: "auto", block: "start" });
   setTimeout(scrollQuizIntoViewOnMobile, 60);
+}
+function beginQuizWithHatDrop() {
+  if (hatDrop.running) return;
+  playHatDrop(startQuiz);
 }
 function renderCurrentQuestion() {
   const question = currentQuestion();
@@ -2005,6 +1903,7 @@ function renderCurrentQuestion() {
     const button = document.createElement("button");
     button.className = "answer";
     button.dataset.index = index;
+    button.style.setProperty("--order", index);
     button.innerHTML = `<span class="answer-key"><span>${ANSWER_LETTERS[index]}</span></span><span>${option.text}</span>`;
     if (chosen[quizState.index] === index) button.classList.add("selected");
     list.appendChild(button);
@@ -2071,10 +1970,8 @@ function chooseAnswer(index) {
   });
   scheduleQuizTask(() => {
     if (quizState.mode === "main") {
-      if (quizState.index === QUESTIONS.length - 1) {
-        select("#progress-fill").style.width = "100%";
-        finishMainRound();
-      } else { quizState.index++; animateToQuestion(1); }
+      if (quizState.index === QUESTIONS.length - 1) { select("#progress-fill").style.width = "100%"; finishMainRound(); }
+      else { quizState.index++; animateToQuestion(1); }
     } else {
       if (quizState.index === quizState.tieQuestions.length - 1) startCeremony();
       else { quizState.index++; animateToQuestion(1); }
@@ -2093,9 +1990,7 @@ function finishMainRound() {
     quizState.index = 0;
     quizState.hadTiebreak = true;
     animateToQuestion(1);
-  } else {
-    startCeremony();
-  }
+  } else startCeremony();
 }
 select("#answer-list").onclick = (event) => {
   const button = event.target.closest(".answer");
@@ -2106,12 +2001,13 @@ select("#back-button").onclick = () => {
     soundEngine.back(); quizState.index--; animateToQuestion(-1);
   }
 };
-select("#quiz-begin").onclick = startQuiz;
+select("#quiz-begin").onclick = beginQuizWithHatDrop;
 
 function goToSorting() {
+  if (hatDrop.running) { finishHatDrop(); return; }
   if (quizState.phase === "ceremony") { skipCeremony(); return; }
   if (quizState.phase === "result") resetQuiz();
-  if (quizState.phase === "landing" || quizState.phase === "idle") startQuiz();
+  if (quizState.phase === "landing" || quizState.phase === "idle") beginQuizWithHatDrop();
   else select("#sorting").scrollIntoView({ behavior: PREFERS_REDUCED_MOTION ? "auto" : "smooth" });
 }
 select("#hero-start").onclick = goToSorting;
@@ -2120,6 +2016,7 @@ select("#nav-cta").onclick = goToSorting;
 addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
     if (!select("#image-editor").hidden) { closeEditor(); return; }
+    if (hatDrop.running) { finishHatDrop(); return; }
     if (!select("#ceremony").hidden) { skipCeremony(); return; }
     if (!select("#character-card").hidden) { closeCharacterCard(); return; }
     if (!select("#music-panel").hidden) { select("#music-panel").hidden = true; return; }
@@ -2134,20 +2031,21 @@ addEventListener("keydown", (event) => {
     }
     return;
   }
+  if (hatDrop.running) {
+    if (event.key === "Enter" || event.key === " ") { event.preventDefault(); finishHatDrop(); }
+    return;
+  }
   if (!select("#character-card").hidden || !select("#house-dossier").hidden ||
       !select("#workshop").hidden || !select("#ceremony").hidden) return;
   if (quizState.phase !== "quiz" || quizState.busy) return;
   const question = currentQuestion();
   if (!question) return;
-  if (event.key >= "1" && event.key <= "4" && Number(event.key) <= question.options.length) {
-    chooseAnswer(Number(event.key) - 1);
-  } else if (event.key === "ArrowLeft" || event.key === "Backspace") {
-    event.preventDefault(); select("#back-button").click();
-  }
+  if (event.key >= "1" && event.key <= "4" && Number(event.key) <= question.options.length) chooseAnswer(Number(event.key) - 1);
+  else if (event.key === "ArrowLeft" || event.key === "Backspace") { event.preventDefault(); select("#back-button").click(); }
 });
 
 /* ==========================================================================
-   9. РЕЗУЛЬТАТ И ЦЕРЕМОНИЯ
+   11. ЦЕРЕМОНИЯ И РЕЗУЛЬТАТ
    ========================================================================== */
 function computeResult() {
   const scores = collectScores();
@@ -2166,7 +2064,6 @@ function computeResult() {
   const percents = {};
   let assigned = 0;
   raw.forEach((entry) => { percents[entry.key] = Math.floor(entry.value); assigned += percents[entry.key]; });
-  // Остаток от округления раздаём по наибольшей дробной части — чтобы сумма была ровно 100.
   raw.sort((a, b) => (b.value % 1) - (a.value % 1));
   for (let i = 0; i < 100 - assigned; i++) percents[raw[i % 4].key]++;
   return { house: ranked[0], ranked, percents, margin: percents[ranked[0]] - percents[ranked[1]] };
@@ -2196,13 +2093,17 @@ function startCeremony() {
   lines.forEach((line, index) => say(line, index * 820, false));
   const announceAt = lines.length * 820 + 260;
   say(house.name.toUpperCase() + "!", announceAt, true);
-  quizState.ceremonyTimers.push(setTimeout(() => soundEngine.reveal(), announceAt + 200));
+  quizState.ceremonyTimers.push(setTimeout(() => {
+    soundEngine.fanfare();
+    spawnSparks(innerWidth / 2, innerHeight * .44,
+      [house.primary, house.accent, "#f6d488", "#fff6e0"], IS_LOW_POWER ? 46 : 110);
+  }, announceAt + 230));
   quizState.ceremonyTimers.push(setTimeout(() => {
     overlay.classList.remove("shown", "announce");
     document.body.classList.remove("scroll-locked");
     scheduleQuizTask(() => { overlay.hidden = true; phrase.classList.remove("shown"); updateScrollLock(); }, 360);
     showResult();
-  }, announceAt + 1250));
+  }, announceAt + 1500));
 }
 function skipCeremony() {
   if (quizState.phase !== "ceremony") return;
@@ -2268,16 +2169,28 @@ function showResult() {
 <span class="bar-percent">${result.percents[key]}%</span></div>`;
   }).join("");
 
-  select("#result-section").hidden = false;
+  const section = select("#result-section");
+  section.hidden = false;
+  section.classList.remove("arriving");
+  void section.offsetWidth;
+  section.classList.add("arriving");
   select("#question-body").hidden = true;
   select("#quiz-finished").hidden = false;
   select("#finished-title").textContent = "Шляпа объявила: " + house.name + "!";
+
   requestAnimationFrame(() => {
     fitHeadingToWidth(select("#result-house-name"), 24);
     selectAll("#result-bars .bar-fill").forEach((fill) => { fill.style.width = fill.dataset.percent + "%"; });
   });
-  select("#result-section").scrollIntoView({ behavior: PREFERS_REDUCED_MOTION ? "auto" : "smooth" });
-  scheduleQuizTask(() => select("#result-house-name").focus({ preventScroll: true }), 700);
+  section.scrollIntoView({ behavior: PREFERS_REDUCED_MOTION ? "auto" : "smooth" });
+  scheduleQuizTask(() => {
+    select("#result-house-name").focus({ preventScroll: true });
+    const rect = select("#result-crest").getBoundingClientRect();
+    if (rect.top > -100 && rect.top < innerHeight) {
+      spawnSparks(rect.left + rect.width / 2, rect.top + rect.height / 2,
+        [house.primary, house.accent, "#f6d488"], IS_LOW_POWER ? 24 : 52);
+    }
+  }, 950);
 }
 function resetQuiz() {
   quizState.timers.forEach(clearTimeout); quizState.timers = [];
@@ -2287,6 +2200,7 @@ function resetQuiz() {
     mode: "main", index: 0, result: null, phase: "idle"
   });
   select("#result-section").hidden = true;
+  select("#result-section").classList.remove("arriving");
   select("#ceremony").hidden = true;
   updateScrollLock();
   ["--house-primary", "--house-secondary", "--btn-from", "--btn-to", "--btn-ink"]
@@ -2294,7 +2208,7 @@ function resetQuiz() {
   document.documentElement.style.setProperty("--house-glow", "rgba(232,179,75,.4)");
   updateNavCtaLabel();
 }
-select("#quiz-restart").onclick = select("#result-restart").onclick = () => { resetQuiz(); startQuiz(); };
+select("#quiz-restart").onclick = select("#result-restart").onclick = () => { resetQuiz(); beginQuizWithHatDrop(); };
 
 select("#copy-result").onclick = () => {
   if (!quizState.result) return;
@@ -2306,27 +2220,16 @@ select("#copy-result").onclick = () => {
   } else showToast("Не вышло", "#icon-close");
 };
 
-/* --- рисование PNG-карточки результата --- */
-function layerToPath2D(layer) {
-  if (layer.path) return new Path2D(layer.path);
-  const path = new Path2D();
-  if (layer.rect) path.rect(layer.rect[0], layer.rect[1], layer.rect[2], layer.rect[3]);
-  else if (layer.circle) path.arc(layer.circle[0], layer.circle[1], layer.circle[2], 0, 6.283);
-  return path;
-}
-function paintLayerOnCanvas(context, layer) {
-  const path = layerToPath2D(layer);
-  context.globalAlpha = layer.opacity || 1;
-  if (layer.fill) { context.fillStyle = layer.fill; context.fill(path); }
-  if (layer.stroke) {
-    context.strokeStyle = layer.stroke;
-    context.lineWidth = layer.width || 2;
-    context.lineCap = "round";
-    if (layer.dash) context.setLineDash(layer.dash.split(" ").map(Number));
-    context.stroke(path);
-    context.setLineDash([]);
-  }
-  context.globalAlpha = 1;
+/* --- PNG-карточка результата --- */
+function roundedRectPath(context, x, y, width, height, radius) {
+  if (context.roundRect) { context.beginPath(); context.roundRect(x, y, width, height, radius); return; }
+  context.beginPath();
+  context.moveTo(x + radius, y);
+  context.arcTo(x + width, y, x + width, y + height, radius);
+  context.arcTo(x + width, y + height, x, y + height, radius);
+  context.arcTo(x, y + height, x, y, radius);
+  context.arcTo(x, y, x + width, y, radius);
+  context.closePath();
 }
 select("#download-card").onclick = async () => {
   if (!quizState.result) return;
@@ -2358,42 +2261,26 @@ select("#download-card").onclick = async () => {
     context.font = '600 27px "Cormorant SC"';
     context.fillText("РАСПРЕДЕЛЯЮЩАЯ ШЛЯПА · ХОГВАРТС", width / 2, 100);
 
+    // герб: либо загруженный файл, либо плашка с инициалом
+    const boxWidth = 561, boxHeight = 694, boxX = width / 2 - boxWidth / 2, boxY = 128;
     const crestImage = crestImageCache[result.house];
-    const originX = width / 2 - 280, originY = 128, scale = 2.55;
     if (crestImage) {
       const ratio = crestImage.naturalWidth / crestImage.naturalHeight;
-      let drawWidth = 272 * scale * ratio, drawHeight = 272 * scale;
-      if (drawWidth > 220 * scale) { drawWidth = 220 * scale; drawHeight = drawWidth / ratio; }
-      context.drawImage(crestImage, originX + (220 * scale - drawWidth) / 2, originY + (272 * scale - drawHeight) / 2, drawWidth, drawHeight);
+      let drawWidth = boxHeight * ratio, drawHeight = boxHeight;
+      if (drawWidth > boxWidth) { drawWidth = boxWidth; drawHeight = drawWidth / ratio; }
+      context.drawImage(crestImage, boxX + (boxWidth - drawWidth) / 2, boxY + (boxHeight - drawHeight) / 2, drawWidth, drawHeight);
     } else {
-      context.save();
-      context.translate(originX, originY); context.scale(scale, scale);
-      const metal = context.createLinearGradient(0, 12, 0, 224);
-      metal.addColorStop(0, house.accent); metal.addColorStop(1, scaleBrightness(house.accent, .55));
-      context.fillStyle = metal; context.fill(new Path2D(SHIELD_OUTER));
-      const field = context.createLinearGradient(0, 22, 0, 212);
-      field.addColorStop(0, house.field[0]); field.addColorStop(1, house.field[1]);
-      context.fillStyle = field; context.fill(new Path2D(SHIELD_INNER));
-      context.save(); context.clip(new Path2D(SHIELD_INNER));
-      house.pattern.forEach((layer) => paintLayerOnCanvas(context, layer));
-      context.restore();
-      house.layers.forEach((layer) => {
-        paintLayerOnCanvas(context, layer);
-        if (layer.mirror) {
-          context.save(); context.translate(220, 0); context.scale(-1, 1);
-          paintLayerOnCanvas(context, layer); context.restore();
-        }
-      });
-      context.lineWidth = 2; context.strokeStyle = house.accent;
-      context.stroke(new Path2D(SHIELD_INNER));
-      [RIBBON.left, RIBBON.right, RIBBON.band].forEach((d) => {
-        const path = new Path2D(d);
-        context.fillStyle = house.field[1]; context.fill(path); context.stroke(path);
-      });
-      context.font = '700 16px "Cormorant SC"';
+      const plateGradient = context.createLinearGradient(boxX, boxY, boxX, boxY + boxHeight);
+      plateGradient.addColorStop(0, hexToRgba(house.primary, .34));
+      plateGradient.addColorStop(1, "rgba(7,10,26,.92)");
+      roundedRectPath(context, boxX, boxY, boxWidth, boxHeight, 26);
+      context.fillStyle = plateGradient; context.fill();
+      context.lineWidth = 3; context.strokeStyle = hexToRgba(house.accent, .5); context.stroke();
+      context.font = '700 260px "Cormorant SC"';
       context.fillStyle = house.accent;
-      context.fillText(house.name.toUpperCase(), 110, 244);
-      context.restore();
+      context.shadowColor = hexToRgba(house.primary, .8); context.shadowBlur = 50;
+      context.fillText(house.initial, width / 2, boxY + boxHeight / 2 + 92);
+      context.shadowBlur = 0;
     }
 
     context.font = '700 96px "Cormorant SC"';
@@ -2434,13 +2321,11 @@ select("#download-card").onclick = async () => {
       setTimeout(() => URL.revokeObjectURL(link.href), 4000);
       showToast("Карточка сохранена", "#icon-download");
     }, "image/png");
-  } catch (error) {
-    showToast("Не удалось собрать карточку", "#icon-close");
-  }
+  } catch (error) { showToast("Не удалось собрать карточку", "#icon-close"); }
 };
 
 /* ==========================================================================
-   10. КАРТОЧКИ ФАКУЛЬТЕТОВ И ПЕРСОНАЖЕЙ
+   12. ФАКУЛЬТЕТЫ И ПЕРСОНАЖИ
    ========================================================================== */
 HOUSE_KEYS.forEach((key, index) => {
   const house = HOUSES[key];
@@ -2580,7 +2465,7 @@ select("#character-card").onmouseenter = () => clearTimeout(characterCardState.c
 select("#character-card").onmouseleave = () => { if (HAS_FINE_POINTER) scheduleCharacterCardClose(200); };
 
 /* ==========================================================================
-   11. РЕДАКТОР ИЗОБРАЖЕНИЯ
+   13. РЕДАКТОР ИЗОБРАЖЕНИЯ
    ========================================================================== */
 const editor = {
   kind: null, key: null,
@@ -2678,7 +2563,6 @@ function redoEdit() {
   editor.sourceContext.putImageData(editor.redoStack.pop(), 0, 0);
   updateHistoryButtons(); requestEditorRender();
 }
-/** Переводит точку на холсте в координаты исходной картинки (с учётом зума, поворота, отражений). */
 function framePointToSource(x, y) {
   const scale = drawScale();
   const dx = x - (editor.frameWidth / 2 + editor.panX);
@@ -2698,7 +2582,6 @@ function eventToFramePoint(event) {
     y: (event.clientY - rect.top) * (editor.frameHeight / rect.height)
   };
 }
-/** Удаляет цвет: либо связную область от точек-затравок, либо все похожие пиксели. */
 function removeColor(referenceRgb, seedPoints) {
   const imageData = editor.sourceContext.getImageData(0, 0, editor.sourceWidth, editor.sourceHeight);
   const pixels = imageData.data;
@@ -2757,9 +2640,8 @@ function applyBrush(sourceX, sourceY, erase) {
       const strength = Math.min(1, 1.25 - distanceSquared / radiusSquared);
       const offset = (y * width + x) * 4;
       const originalOffset = ((y0 + y) * editor.sourceWidth + x0 + x) * 4;
-      if (erase) {
-        pixels[offset + 3] = Math.round(pixels[offset + 3] * (1 - strength));
-      } else {
+      if (erase) pixels[offset + 3] = Math.round(pixels[offset + 3] * (1 - strength));
+      else {
         pixels[offset] = original[originalOffset];
         pixels[offset + 1] = original[originalOffset + 1];
         pixels[offset + 2] = original[originalOffset + 2];
@@ -2833,10 +2715,6 @@ function canvasHasTransparency(canvas) {
 function canvasToBlob(canvas, type, quality) {
   return new Promise((resolve) => canvas.toBlob((blob) => resolve(blob), type, quality));
 }
-/**
- * WebP почти всегда сильно меньше PNG. Если браузер его не умеет —
- * toBlob вернёт PNG, тип не совпадёт, и мы перейдём к следующему варианту.
- */
 async function encodeCanvas(canvas, needsAlpha) {
   const candidates = needsAlpha ? ["image/webp", "image/png"] : ["image/webp", "image/jpeg"];
   for (const type of candidates) {
@@ -2858,7 +2736,6 @@ function extensionForAudio(mime) {
   if (mime.indexOf("wav") >= 0) return "wav";
   return "mp3";
 }
-
 function loadSourceIntoEditor(sourceUrl) {
   const image = new Image();
   image.onload = () => {
@@ -2907,9 +2784,7 @@ function openEditor(kind, key, file, existingUrl) {
     if (!/^image\//.test(file.type)) { showToast("Это не изображение", "#icon-close"); return; }
     editor.objectUrl = URL.createObjectURL(file);
     loadSourceIntoEditor(editor.objectUrl);
-  } else {
-    loadSourceIntoEditor(existingUrl);
-  }
+  } else loadSourceIntoEditor(existingUrl);
 }
 function closeEditor() {
   select("#image-editor").hidden = true;
@@ -2920,7 +2795,6 @@ function closeEditor() {
   updateScrollLock(); syncStarfieldRunning();
 }
 select("#editor-close").onclick = select("#editor-cancel").onclick = closeEditor;
-
 select("#editor-apply").onclick = async () => {
   if (!editor.sourceCanvas) return;
   const canvas = renderExportCanvas();
@@ -2933,7 +2807,6 @@ select("#editor-apply").onclick = async () => {
   refreshAssetPlaceholders();
   renderWorkshop();
 };
-
 selectAll("[data-tool]").forEach((button) => {
   button.onclick = () => { setEditorTool(button.dataset.tool); soundEngine.tick(); };
 });
@@ -3017,7 +2890,6 @@ select("#replace-file-input").onchange = (event) => {
   }
   event.target.value = "";
 };
-
 editorCanvas.addEventListener("wheel", (event) => {
   event.preventDefault();
   if (!editor.sourceCanvas) return;
@@ -3032,7 +2904,6 @@ editorCanvas.addEventListener("wheel", (event) => {
   editor.panY = framePoint.y - editor.frameHeight / 2 - (vx * Math.sin(angle) + vy * Math.cos(angle));
   syncTransformControls(); requestEditorRender();
 }, { passive: false });
-
 editorCanvas.addEventListener("pointerdown", (event) => {
   if (!editor.sourceCanvas) return;
   editorCanvas.setPointerCapture(event.pointerId);
@@ -3089,9 +2960,7 @@ editorCanvas.addEventListener("pointermove", (event) => {
       editor.panY = editor.dragState.panY + framePoint.y - editor.dragState.startY;
       requestEditorRender();
     }
-  } else if (editor.tool === "erase" || editor.tool === "restore") {
-    requestEditorRender();
-  }
+  } else if (editor.tool === "erase" || editor.tool === "restore") requestEditorRender();
 });
 function releasePointer(event) {
   editor.activePointers.delete(event.pointerId);
@@ -3112,7 +2981,7 @@ if (window.ResizeObserver) {
 }
 
 /* ==========================================================================
-   12. МАСТЕРСКАЯ
+   14. МАСТЕРСКАЯ
    ========================================================================== */
 async function saveLocalAsset(kind, key, blob, fileName) {
   const storeKey = assetKey(kind, key);
@@ -3121,9 +2990,9 @@ async function saveLocalAsset(kind, key, blob, fileName) {
   try { saved = await assetStore.put(storeKey, record); } catch (error) { saved = false; }
   releaseLocalUrl(storeKey);
   localAssets.set(storeKey, { ...record, url: URL.createObjectURL(blob), saved });
-  if (kind === "music") select("#option-workshop").classList.remove("unavailable");
-  if (saved) showToast("Сохранено в мастерской", "#icon-check");
-  else showToast("Применено, но не сохранено — экспортируй сейчас", "#icon-close");
+  if (kind === "music") updateMusicAvailability();
+  showToast(saved ? "Сохранено в мастерской" : "Применено, но не сохранено — экспортируй сейчас",
+    saved ? "#icon-check" : "#icon-close");
   return saved;
 }
 async function removeLocalAsset(kind, key) {
@@ -3131,10 +3000,8 @@ async function removeLocalAsset(kind, key) {
   releaseLocalUrl(storeKey);
   localAssets.delete(storeKey);
   try { await assetStore.remove(storeKey); } catch (error) {}
-  if (kind === "music" && !localAssets.has("music:theme")) {
-    select("#option-workshop").classList.add("unavailable");
-    if (musicPlayer.source === "workshop") musicPlayer.playBuiltin();
-  }
+  if (kind === "music" && musicPlayer.source === "workshop") musicPlayer.stop();
+  updateMusicAvailability();
   refreshAssetPlaceholders();
   renderWorkshop();
 }
@@ -3145,14 +3012,16 @@ function buildAssetSlot(kind, key, displayName, targetPath) {
   const local = localAssets.get(storeKey);
   const sharedPath = sharedAssets.get(storeKey);
   const source = kind === "crest" ? crestSource(key) : portraitSource(key);
+  const house = kind === "crest" ? HOUSES[key] : HOUSES[CHARACTERS[key].house];
+  const mark = kind === "crest" ? house.initial : initialsOf(CHARACTERS[key].name);
   const slot = document.createElement("div");
   slot.className = "asset-slot" + (local ? (local.saved ? " filled" : " unsaved") : "");
   const statusClass = local ? (local.saved ? "own" : "unsaved") : (sharedPath ? "shared" : "");
   const statusText = local
     ? (local.saved ? `загружено · ${formatBytes(local.size)}` : "не сохранено — экспортируй")
-    : (sharedPath ? "есть в assets" : "нарисовано");
+    : (sharedPath ? "есть в assets" : "нет файла");
   slot.innerHTML = `<div class="slot-row">
-<div class="slot-thumb">${source ? `<img src="${source}" alt="">` : (kind === "crest" ? drawCrestSvg(key, 44) : drawPortraitSvg(key, 44))}</div>
+<div class="slot-thumb">${source ? `<img src="${source}" alt="">` : plateMarkup(mark, house, 46, "1/1")}</div>
 <div class="slot-info"><b>${displayName}</b><div class="slot-path">${targetPath}</div><div class="slot-status ${statusClass}">${statusText}</div></div>
 <div class="slot-actions">
 <button class="mini-button upload" title="Загрузить"><svg class="icon"><use href="#icon-upload"/></svg></button>
@@ -3187,7 +3056,6 @@ function renderWorkshop() {
       .forEach((id) => portraitList.appendChild(buildAssetSlot("portrait", id, CHARACTERS[id].name, `assets/portraits/${id}.png`)));
   });
 
-  // Музыка: загрузка, прослушивание прямо здесь, удаление.
   const musicEntry = localAssets.get("music:theme");
   const sharedMusic = sharedAssets.get("music:theme");
   const musicContainer = select("#music-slot");
@@ -3197,7 +3065,7 @@ function renderWorkshop() {
   const musicStatusClass = musicEntry ? (musicEntry.saved ? "own" : "unsaved") : (sharedMusic ? "shared" : "");
   const musicStatusText = musicEntry
     ? (musicEntry.saved ? `${musicEntry.name} · ${formatBytes(musicEntry.size)}` : "не сохранено — экспортируй")
-    : (sharedMusic ? "есть в assets" : "встроенная мелодия");
+    : (sharedMusic ? "есть в assets" : "нет файла");
   musicSlot.innerHTML = `<div class="slot-row">
 <div class="slot-thumb" style="background:none;color:var(--gold-light)"><svg class="icon" style="width:24px;height:24px"><use href="#icon-music"/></svg></div>
 <div class="slot-info"><b>Фоновый трек</b><div class="slot-path">assets/music/theme.mp3</div><div class="slot-status ${musicStatusClass}">${musicStatusText}</div></div>
@@ -3208,9 +3076,8 @@ function renderWorkshop() {
 </div></div>`;
   musicContainer.appendChild(musicSlot);
   select("#workshop-play").onclick = () => {
-    if (musicPlayer.playing && musicPlayer.source === "workshop") musicPlayer.playBuiltin();
+    if (musicPlayer.playing && musicPlayer.source === "workshop") musicPlayer.stop();
     else musicPlayer.choose("workshop");
-    musicPlayer.syncRadios();
   };
   select("#workshop-music-upload").onclick = () => select("#workshop-audio-input").click();
   select("#workshop-music-remove").onclick = () => removeLocalAsset("music", "theme");
@@ -3236,9 +3103,7 @@ function renderWorkshop() {
   } else if (unsavedCount > 0) {
     warning.hidden = false;
     warning.textContent = `Не удалось записать ${unsavedCount} файл(ов) — возможно, кончилось место. Они участвуют в экспорте, но после перезагрузки исчезнут.`;
-  } else {
-    warning.hidden = true;
-  }
+  } else warning.hidden = true;
 
   select("#folder-tree").textContent =
 `репозиторий/
@@ -3261,7 +3126,7 @@ select("#workshop-audio-input").onchange = async (event) => {
   if (!/^audio\//.test(file.type)) { showToast("Это не аудиофайл", "#icon-close"); return; }
   await saveLocalAsset("music", "theme", file, file.name);
   renderWorkshop();
-  musicPlayer.choose("workshop");   // сразу слушаем то, что загрузили
+  musicPlayer.choose("workshop");
 };
 function openWorkshop() {
   select("#workshop").hidden = false;
@@ -3277,18 +3142,18 @@ select("#workshop-close").onclick = closeWorkshop;
 select("#workshop-scrim").onclick = closeWorkshop;
 select("#clear-workshop").onclick = async () => {
   if (!confirm("Убрать всё загруженное в мастерской?")) return;
-  localAssets.forEach((entry, key) => { if (entry.url) URL.revokeObjectURL(entry.url); });
+  localAssets.forEach((entry) => { if (entry.url) URL.revokeObjectURL(entry.url); });
   localAssets.clear();
   try { await assetStore.clear(); } catch (error) {}
-  select("#option-workshop").classList.add("unavailable");
-  if (musicPlayer.source === "workshop") musicPlayer.playBuiltin();
+  if (musicPlayer.source === "workshop") musicPlayer.stop();
+  updateMusicAvailability();
   refreshAssetPlaceholders();
   renderWorkshop();
   showToast("Мастерская очищена", "#icon-trash");
 };
 
 /* ==========================================================================
-   13. ZIP БЕЗ БИБЛИОТЕК (метод store — файлы уже сжаты кодировщиком)
+   15. ZIP БЕЗ БИБЛИОТЕК
    ========================================================================== */
 const CRC_TABLE = (() => {
   const table = new Uint32Array(256);
@@ -3320,8 +3185,8 @@ function buildZip(files) {
     const localView = new DataView(localHeader.buffer);
     localView.setUint32(0, 0x04034b50, true);
     localView.setUint16(4, 20, true);
-    localView.setUint16(6, 0x800, true);      // имена в UTF-8
-    localView.setUint16(8, 0, true);          // method 0 = без сжатия
+    localView.setUint16(6, 0x800, true);
+    localView.setUint16(8, 0, true);
     localView.setUint16(10, dosTime, true);
     localView.setUint16(12, dosDate, true);
     localView.setUint32(14, checksum, true);
@@ -3361,84 +3226,77 @@ function buildZip(files) {
   return new Blob(localParts.concat(centralParts, [endRecord]), { type: "application/zip" });
 }
 
-/**
- * Готовит index.html для публикации: берёт текущую страницу и снимает с неё
- * всё, что скрипт навесил во время работы. Список составлен по всем местам,
- * где код меняет DOM — иначе в экспортированной версии дублируются карточки
- * или пропадают анимации появления.
- */
+/** Готовит index.html для публикации, снимая всё, что скрипт навесил при работе. */
 function buildPublishableHtml() {
   const clone = document.documentElement.cloneNode(true);
   clone.removeAttribute("style");
 
-  // 1. Контейнеры, которые скрипт наполняет при загрузке.
   const filledContainers = [
     "#houses-grid", "#floating-candles", "#castle-silhouette", "#crest-slots", "#portrait-slots",
     "#music-slot", "#dossier-content", "#result-bars", "#result-facts", "#result-traits",
     "#result-tags", "#result-crest", "#character-traits", "#character-facts", "#character-bio",
     "#character-portrait", "#answer-list", "#folder-tree", "#intro-hat", "#finished-hat",
-    "#ceremony-hat", "#song-hat"
+    "#ceremony-hat", "#song-hat", "#hat-drop-hat"
   ];
   filledContainers.forEach((selector) => {
     const element = clone.querySelector(selector);
     if (element) element.innerHTML = "";
   });
   clone.querySelectorAll("[data-crest],[data-portrait]").forEach((element) => { element.innerHTML = ""; });
-
-  // 2. Анимации появления: снимаем .visible, чтобы они проигрались заново.
   clone.querySelectorAll(".scroll-reveal").forEach((element) => element.classList.remove("visible"));
-  clone.querySelectorAll(".entrance").forEach((element) => element.removeAttribute("style"));
+  clone.querySelectorAll(".entrance").forEach((element) => {
+    const delay = element.style.getPropertyValue("--entrance-delay");
+    element.removeAttribute("style");
+    if (delay) element.style.setProperty("--entrance-delay", delay);
+  });
+  clone.querySelectorAll(".quiz-card,#result-section").forEach((element) => element.classList.remove("arriving"));
 
-  // 3. Холсты: убираем размеры и инлайн-стили, выставленные под текущий экран.
   ["#starfield", "#editor-canvas"].forEach((selector) => {
     const canvas = clone.querySelector(selector);
-    if (!canvas) { return; }
+    if (!canvas) return;
     canvas.removeAttribute("width");
     canvas.removeAttribute("height");
     canvas.removeAttribute("style");
     canvas.className = "";
   });
 
-  // 4. Слои и панели — закрыть.
-  ["#workshop", "#image-editor", "#character-card", "#house-dossier", "#ceremony",
+  ["#workshop", "#image-editor", "#character-card", "#house-dossier", "#ceremony", "#hat-drop",
    "#result-section", "#music-panel", "#burger-menu", "#question-body", "#quiz-finished"]
     .forEach((selector) => {
       const element = clone.querySelector(selector);
       if (element) {
         element.setAttribute("hidden", "");
-        element.classList.remove("open", "shown", "announce");
+        element.classList.remove("open", "shown", "announce", "lifting", "arriving");
         element.removeAttribute("style");
       }
     });
   const intro = clone.querySelector("#quiz-intro");
   if (intro) intro.removeAttribute("hidden");
 
-  // 5. Точечные сбросы состояния.
-  const resetText = [
-    ["#nav-cta", "Пройти тест"], ["#question-counter", "Вопрос 1 из 24"],
-    ["#whisper-text", "Хм-м-м…"], ["#question-text", ""], ["#ceremony-phrase", ""],
-    ["#personal-track-name", "Свой трек не загружен"], ["#sound-label", "звук вкл"],
-    ["#finished-title", "Шляпа всё решила"], ["#toast-text", ""], ["#editor-title", "Редактор"],
-    ["#count-crests", "0"], ["#count-portraits", "0"], ["#count-music", "нет"], ["#storage-size", "0 КБ"]
-  ];
-  resetText.forEach(([selector, text]) => {
+  [["#nav-cta", "Пройти тест"], ["#question-counter", "Вопрос 1 из 24"],
+   ["#whisper-text", "Хм-м-м…"], ["#question-text", ""], ["#ceremony-phrase", ""],
+   ["#personal-track-name", "Свой трек не загружен"], ["#sound-label", "звук вкл"],
+   ["#finished-title", "Шляпа всё решила"], ["#toast-text", ""], ["#editor-title", "Редактор"],
+   ["#count-crests", "0"], ["#count-portraits", "0"], ["#count-music", "нет"], ["#storage-size", "0 КБ"],
+   ["#music-status", "Ищем трек сайта…"]
+  ].forEach(([selector, text]) => {
     const element = clone.querySelector(selector);
     if (element) element.textContent = text;
   });
-  const progress = clone.querySelector("#progress-fill");
-  if (progress) progress.removeAttribute("style");
-  const readiness = clone.querySelector("#readiness-fill");
-  if (readiness) readiness.removeAttribute("style");
-  const heroContent = clone.querySelector(".hero-content");
-  if (heroContent) heroContent.removeAttribute("style");
+  ["#progress-fill", "#readiness-fill", ".hero-content"].forEach((selector) => {
+    const element = clone.querySelector(selector);
+    if (element) element.removeAttribute("style");
+  });
   const body = clone.querySelector("body");
   if (body) body.classList.remove("scroll-locked");
   const workshopButton = clone.querySelector("#workshop-button");
   if (workshopButton) workshopButton.setAttribute("hidden", "");
-  const sharedOption = clone.querySelector("#option-shared");
-  if (sharedOption) sharedOption.classList.add("unavailable");
+  ["#option-shared", "#option-workshop"].forEach((selector) => {
+    const element = clone.querySelector(selector);
+    if (element) element.classList.add("unavailable");
+  });
   const workshopOption = clone.querySelector("#option-workshop");
-  if (workshopOption) workshopOption.classList.add("unavailable");
+  if (workshopOption) workshopOption.setAttribute("hidden", "");
   const trackName = clone.querySelector("#personal-track-name");
   if (trackName) trackName.classList.remove("loaded");
   const toast = clone.querySelector("#toast");
@@ -3449,10 +3307,9 @@ function buildPublishableHtml() {
   if (soundButton) { soundButton.classList.remove("muted"); soundButton.setAttribute("aria-pressed", "true"); }
   const soundIcon = clone.querySelector("#sound-icon");
   if (soundIcon) soundIcon.setAttribute("href", "#icon-sound-on");
-  clone.querySelectorAll('input[name="music-source"]').forEach((radio) => {
-    if (radio.value === "builtin") radio.setAttribute("checked", "");
-    else radio.removeAttribute("checked");
-  });
+  const musicHint = clone.querySelector("#music-hint");
+  if (musicHint) musicHint.textContent = "Свой трек играет только у тебя в браузере и не сохраняется после перезагрузки.";
+  clone.querySelectorAll('input[name="music-source"]').forEach((radio) => radio.removeAttribute("checked"));
   const burgerButton = clone.querySelector("#burger-button");
   if (burgerButton) burgerButton.setAttribute("aria-expanded", "false");
 
@@ -3461,7 +3318,7 @@ function buildPublishableHtml() {
 
 select("#export-bundle").onclick = async () => {
   const files = [];
-  const manifest = { version: 2, crests: {}, portraits: {}, music: null };
+  const manifest = { version: 3, crests: {}, portraits: {}, music: null };
   try {
     for (const key of HOUSE_KEYS) {
       const entry = localAssets.get(assetKey("crest", key));
@@ -3488,9 +3345,7 @@ select("#export-bundle").onclick = async () => {
       const path = `assets/music/theme.${extensionForAudio(musicEntry.blob.type)}`;
       files.push({ name: path, data: new Uint8Array(await musicEntry.blob.arrayBuffer()) });
       manifest.music = path;
-    } else if (sharedAssets.has("music:theme")) {
-      manifest.music = sharedAssets.get("music:theme");
-    }
+    } else if (sharedAssets.has("music:theme")) manifest.music = sharedAssets.get("music:theme");
 
     files.push({ name: "assets/manifest.json", data: new TextEncoder().encode(JSON.stringify(manifest, null, 2)) });
     files.push({ name: "index.html", data: new TextEncoder().encode(buildPublishableHtml()) });
@@ -3505,7 +3360,8 @@ select("#export-bundle").onclick = async () => {
 Имена файлов маленькими буквами, латиницей. Регистр важен.
 Мастерская: адрес сайта с ?edit=1
 Картинки лежат в WebP (или PNG/JPEG, если браузер не умеет WebP).
-Манифест assets/manifest.json перечисляет точные имена — по нему страница их и находит.
+Манифест assets/manifest.json перечисляет точные имена.
+Где файла нет, страница показывает плашку с инициалами в цветах факультета.
 `) });
 
     const blob = buildZip(files);
@@ -3515,13 +3371,11 @@ select("#export-bundle").onclick = async () => {
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 8000);
     showToast(`Архив собран: ${files.length} файлов, ${formatBytes(blob.size)}`, "#icon-box");
-  } catch (error) {
-    showToast("Не удалось собрать архив", "#icon-close");
-  }
+  } catch (error) { showToast("Не удалось собрать архив", "#icon-close"); }
 };
 
 /* ==========================================================================
-   14. НАБЛЮДАТЕЛИ И ЗАПУСК
+   16. НАБЛЮДАТЕЛИ И ЗАПУСК
    ========================================================================== */
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
@@ -3561,32 +3415,36 @@ if (!IS_LOW_POWER) {
   if (IS_WORKSHOP_MODE) {
     select("#workshop-button").hidden = false;
     select("#workshop-button").onclick = openWorkshop;
+    select("#option-workshop").hidden = false;
+    select("#music-hint").textContent = "Свой трек играет только у тебя в браузере. Чтобы музыка была у всех — загрузи её в мастерской и выложи набор в репозиторий.";
   }
   refreshAssetPlaceholders();
   updateNavCtaLabel();
+  updateMusicAvailability();
   fitAllHeadings();
 
   await assetStore.init();
-  if (assetStore.available || true) {
-    try {
-      const stored = await assetStore.readAll();
-      stored.forEach((record, key) => {
-        if (!record || !record.blob) return;
-        localAssets.set(key, { ...record, url: URL.createObjectURL(record.blob), saved: assetStore.available });
-      });
-    } catch (error) { /* пустое хранилище — не беда */ }
-  }
-  if (localAssets.has("music:theme")) select("#option-workshop").classList.remove("unavailable");
+  try {
+    const stored = await assetStore.readAll();
+    stored.forEach((record, key) => {
+      if (!record || !record.blob) return;
+      localAssets.set(key, { ...record, url: URL.createObjectURL(record.blob), saved: assetStore.available });
+    });
+  } catch (error) {}
+  updateMusicAvailability();
   refreshAssetPlaceholders();
   if (IS_WORKSHOP_MODE) renderWorkshop();
 
   await loadSharedAssets();
 
   if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(() => { fitAllHeadings(); if (!select("#image-editor").hidden) layoutEditorStage(); }).catch(() => {});
+    document.fonts.ready.then(() => {
+      fitAllHeadings();
+      if (!select("#image-editor").hidden) layoutEditorStage();
+    }).catch(() => {});
   }
 })();
 addEventListener("load", fitAllHeadings);
 </script>
-
-</body></html>
+</body>
+</html>
